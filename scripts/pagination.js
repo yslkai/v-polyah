@@ -18,6 +18,7 @@
       const bounds = this.viewport.getBoundingClientRect?.();
       const width = bounds?.width || this.viewport.clientWidth;
       if (width <= 0) return;
+      if (this.leaves === 1) this.flow.style.setProperty("--book-column-width", width + "px");
       this.step = (width - gap * (this.leaves - 1)) / this.leaves + gap;
       // Keep a short quotation/figure intact; allow a long one to fragment.
       // Fragment heights, unlike a union bounding box, do not include column gaps.

@@ -9,3 +9,8 @@
 .archive-chapter > summary {cursor:pointer;min-height:44px;line-height:1.5;padding:8px 0;font-size:1.05rem;}
 /* Keep CSS column width stable when a modal removes the document scrollbar. */
 html:has(#reader-view:not(.is-immersive):not([hidden]) > #chapter-panel:not([hidden])) {scrollbar-gutter:stable;}
+@media(max-width:700px) {
+  #reader-view:not(.is-immersive) #chapter-flow {
+    column-width:var(--book-column-width,auto);
+  }
+}

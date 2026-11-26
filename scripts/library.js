@@ -74,8 +74,13 @@
     return Object.freeze({ chapters, totalWeight: chapters.reduce((sum, chapter) => sum + chapter.weight, 0),
       prefaceRaw: prefaceStart >= 0 ? beforeChapters.slice(prefaceStart + 1).map((token) => token.raw).join("") : null });
   }
+  const markdownOptions = Object.freeze({ gfm: true, breaks: false, async: false });
+  function parseMarkdown(source, parser) { return parser.parse(source, markdownOptions); }
   function renderMarkdown(source, target, parser, purifier) {
-    const html = parser.parse(source, { gfm: true, breaks: false, async: false });
+    renderHTML(parseMarkdown(source, parser), target, purifier);
+  }
+  function renderHTML(html, target, purifier) {
+    if (typeof purifier?.sanitize !== "function") throw new Error("Безопасное отображение текста недоступно.");
     const fragment = purifier.sanitize(html, {
       RETURN_DOM_FRAGMENT: true,
       ALLOWED_TAGS: ["h1", "h2", "h3", "h4", "h5", "h6", "p", "em", "strong", "del", "hr", "br",
@@ -99,6 +104,29 @@
       link.rel = "noopener noreferrer";
     }
     target.replaceChildren(fragment);
+  }
+  // Detect accidental corruption over LAN HTTP, where SubtleCrypto can be absent.
+  function preparedChecksum(html) {
+    let hash = 2166136261;
+    for (let i = 0; i < html.length; i++) hash = Math.imul(hash ^ html.charCodeAt(i), 16777619);
+    return hash >>> 0;
+  }
+  function preparedPath(chapter, revision) {
+    if (!/^chapter-[1-9]\d*$/.test(chapter.id) || !/^[a-f0-9]{16}$/.test(revision) ||
+        !/^[a-f0-9]{64}$/.test(chapter.prepared?.sha256)) throw new Error("Не найден индекс подготовленной главы. Обновите страницу и попробуйте снова.");
+    return `prepared/${chapter.id}.${revision}.${chapter.prepared.sha256.slice(0,16)}.json`;
+  }
+  async function verifyPrepared(chapter, revision, payload) {
+    const {length, checksum, sha256} = chapter.prepared;
+    const html = payload?.html;
+    const invalid = () => new Error("Версия или содержимое подготовленной главы не совпадает с индексом. Обновите страницу и попробуйте снова.");
+    if (payload?.revision !== revision || payload.chapter !== chapter.id || typeof html !== "string" ||
+        html.length !== length || preparedChecksum(html) !== checksum) throw invalid();
+    if (globalThis.crypto?.subtle) {
+      const hash = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(html));
+      if (Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("") !== sha256) throw invalid();
+    }
+    return html;
   }
   function validAnchor(anchor) {
     return anchor && Number.isSafeInteger(anchor.block) && anchor.block >= 0 && anchor.block < 100000 &&
@@ -133,5 +161,6 @@
   function chapterLabel(chapter) {
     return [`Глава ${chapter.roman}`, chapter.primaryTitle, chapter.subtitle].filter(Boolean).join(" · ");
   }
-  globalThis.BookLibrary = Object.freeze({ parseBook, renderMarkdown, roman, ProgressStore, titleLines, chapterLabel });
+  globalThis.BookLibrary = Object.freeze({ parseBook, parseMarkdown, markdownOptions, renderMarkdown, renderHTML,
+    preparedChecksum, preparedPath, verifyPrepared, roman, ProgressStore, titleLines, chapterLabel });
 })();

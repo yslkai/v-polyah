@@ -1,4 +1,21 @@
 /* Local display only. Each side is its own crop of the original. */
+@media(max-width:700px) {
+  .book-app:has(> #reader-view.is-immersive > #chapter-panel[data-chapter-id="chapter-6"]:not([hidden])) {
+    overflow:visible!important;
+  }
+  #reader-view.is-immersive .six-band > div {
+    height:min(100%,100lvh);
+  }
+  #reader-view.is-immersive .six-band:not([data-six-art="manson"]):not([data-six-art="sonya"]) > div {
+    background-image:linear-gradient(90deg,#f8f5ea4d,#f8f5ea99 15% 85%,#f8f5ea4d),var(--six-land);
+  }
+  #reader-view.is-immersive .six-band[data-six-art="sonya"] > div {
+    background-image:linear-gradient(90deg,#f8f5ea4d,#f8f5ea99 15% 85%,#f8f5ea4d),var(--six-land);
+  }
+  #reader-view.is-immersive .six-band[data-six-art="manson"] > div {
+    background-image:linear-gradient(90deg,#48262e,#201d21 24% 76%,#48262e);
+  }
+}
 .six-band[data-six-art="manson"] > div::before,.six-band[data-six-art="manson"] > div::after,
 .six-paper[data-six-art="manson"]::before,.six-paper[data-six-art="manson"]::after {
   content:"";position:absolute;top:0;bottom:0;width:max(3vw,calc(50% - 35ch));
@@ -36,20 +53,29 @@
   }
 }
 @media(max-width:480px) and (orientation:portrait) {
-  #reader-view.is-immersive .memory-stage[data-scene="changing-sky"] {
-    --manson-hand-width:clamp(30px,10.4vw,44px);
-  }
   #reader-view.is-immersive .six-band[data-six-art="manson"] > div::before,
   #reader-view.is-immersive .six-band[data-six-art="manson"] > div::after {
-    width:var(--manson-hand-width);
-    background-position:var(--hand-edge) 30%;
-    mask-image:linear-gradient(var(--edge-direction),black 63%,#000d 78%,transparent 100%);
-  }
-  #reader-view.is-immersive .six-band[data-six-art="manson"] > div::after {
-    background-position:right 68%;
+    width:42vw;top:0;bottom:0;height:100%;transform:none;
+    background-size:100% auto;background-position:var(--hand-edge) center;
+    mask-image:linear-gradient(var(--edge-direction),black 8%,#000a 30%,#0004 65%,transparent 100%);
+    mask-composite:add;
   }
   #reader-view.is-immersive #chapter-panel[data-chapter-id="chapter-6"] #chapter-flow > [data-six-art="manson"] {
-    /* The reading column already starts 24px in from the backdrop edge. */
-    margin-inline:calc(var(--manson-hand-width) + 6px - 24px);
+    margin-inline:0;text-shadow:0 1px 4px #171417,0 0 8px #171417;
+  }
+  #reader-view:not(.is-immersive) .six-paper[data-six-art="manson"] {
+    background-image:repeating-linear-gradient(105deg,#3329230d 0 1px,transparent 1px 4px),
+      linear-gradient(90deg,#171517,#39202a calc(var(--print-field) * .45),transparent var(--print-field) calc(100% - var(--print-field)),#39202a calc(100% - var(--print-field) * .45),#171517),
+      radial-gradient(ellipse at 16% 0,#632b3b90,transparent 39%),
+      radial-gradient(ellipse at 84% 100%,#4728328c,transparent 40%),
+      radial-gradient(ellipse,#dbd2c5 30%,#a7948b 91%);
+  }
+  #reader-view:not(.is-immersive) .six-paper[data-six-art="manson"]::before,
+  #reader-view:not(.is-immersive) .six-paper[data-six-art="manson"]::after {
+    width:min(30%,120px,calc((var(--six-page-height) + 48px) * .33));
+    background-position:var(--hand-edge) center;
+    mask-image:linear-gradient(var(--edge-direction),black 8%,#000b 22%,#0004 48%,transparent 85%),
+      linear-gradient(transparent,black 8% 92%,transparent);
+    mask-composite:intersect;
   }
 }

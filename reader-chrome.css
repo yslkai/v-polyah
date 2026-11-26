@@ -1,0 +1,338 @@
+﻿/* The reader and its drawer share materials, with separate chapter contexts. */
+@property --chrome-base { syntax:"<color>"; inherits:true; initial-value:#201d21; }
+@property --chrome-tone { syntax:"<color>"; inherits:true; initial-value:#544a50; }
+@property --chrome-glint { syntax:"<color>"; inherits:true; initial-value:#a18e98; }
+@property --chrome-accent { syntax:"<color>"; inherits:true; initial-value:#e5d8c8; }
+
+.chrome-icons { position:absolute; width:0; height:0; overflow:hidden; pointer-events:none; }
+.chrome-icon { display:none; }
+.chrome-sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+#reader-chrome,
+#chapter-panel > :is(.reader-index,.page-navigation,.chapter-navigation,.reading-progress),
+#reader-drawer {
+  --chrome-base:var(--reader-palette-base,#201d21);
+  --chrome-tone:var(--reader-palette-tone,#544a50);
+  --chrome-glint:var(--reader-palette-glint,#a18e98);
+  --chrome-accent:var(--reader-palette-accent,#e5d8c8);
+  --chrome-ink:color-mix(in srgb,#fffaf5 88%,var(--chrome-accent));
+  --chrome-muted:color-mix(in srgb,#fffaf5 44%,var(--chrome-accent));
+  --chrome-line:color-mix(in srgb,var(--chrome-accent) 33%,transparent);
+  --chrome-faint-line:color-mix(in srgb,var(--chrome-glint) 21%,transparent);
+  --chrome-coal:color-mix(in srgb,var(--chrome-base) 72%,#110e12);
+  --chrome-sheen:
+    radial-gradient(ellipse at 97% -20%,color-mix(in srgb,var(--chrome-accent) 34%,transparent),transparent 46%),
+    radial-gradient(ellipse at 12% 112%,color-mix(in srgb,var(--chrome-tone) 54%,transparent),transparent 58%),
+    linear-gradient(117deg,transparent 62%,color-mix(in srgb,var(--chrome-glint) 15%,transparent) 73%,transparent 83%),
+    linear-gradient(155deg,color-mix(in srgb,var(--chrome-tone) 34%,transparent),transparent 48%,color-mix(in srgb,var(--chrome-tone) 26%,transparent));
+  --chrome-button:linear-gradient(126deg,color-mix(in srgb,var(--chrome-glint) 14%,transparent),transparent 58%,color-mix(in srgb,var(--chrome-tone) 38%,transparent));
+  transition:--chrome-base 560ms ease,--chrome-tone 560ms ease,--chrome-glint 560ms ease,--chrome-accent 560ms ease;
+}
+
+/* Only the compact header occupies flow. Opening its action row overlays the
+   book without resizing the reading viewport or moving the literary anchor. */
+#reader-chrome {
+  --chrome-row:44px;
+  block-size:calc(2 * var(--chrome-row));
+  position:sticky;
+  top:0;
+  z-index:27;
+  color:var(--chrome-ink);
+}
+.chrome-surface {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-areas:"primary" "actions" "caption";
+  background:var(--chrome-sheen) var(--chrome-coal);
+  box-shadow:inset 0 -1px var(--chrome-line),inset 0 1px var(--chrome-faint-line),0 10px 18px -12px #070509db;
+  border-radius:0 0 15px 15px;
+}
+/* Bridge the sticky paint edge and any reported safe-area inset. Neither this
+   layer nor the sheen reveals the scrolling text through the header. */
+.chrome-surface::before {
+  content:"";
+  position:absolute;
+  inset-inline:0;
+  bottom:100%;
+  block-size:max(2px,env(safe-area-inset-top,0px));
+  background:var(--chrome-coal);
+  pointer-events:none;
+}
+#reader-view[data-cover-opening="true"] > #reader-chrome { opacity:0; }
+#reader-chrome :is(.reader-toolbar,.chapter-tools) {
+  position:static;
+  height:auto;
+  min-width:0;
+  margin:0;
+  padding:0 clamp(12px,3vw,36px);
+  color:inherit;
+  background:none;
+  border:0;
+}
+#reader-chrome :is(.reader-toolbar,.chapter-tools)::before { content:none; }
+#reader-chrome .reader-toolbar {
+  grid-area:primary;
+  display:flex;
+  flex-wrap:nowrap;
+  gap:clamp(10px,2vw,28px);
+  min-block-size:var(--chrome-row);
+}
+#reader-chrome .toolbar-note {
+  display:block;
+  flex:1;
+  font-style:italic;
+  min-block-size:0;
+  max-block-size:none;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  color:var(--chrome-muted);
+}
+#reader-chrome .chapter-tools {
+  grid-area:actions;
+  display:flex;
+  flex-wrap:wrap;
+  gap:1px 6px;
+  justify-content:flex-end;
+  min-block-size:var(--chrome-row);
+  box-shadow:inset 0 1px var(--chrome-faint-line);
+}
+#reader-chrome .chrome-disclosure {
+  grid-area:caption;
+  width:100%;
+  justify-content:space-between;
+  padding-inline:clamp(15px,3vw,40px);
+  font-style:italic;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--chrome-tone) 29%,transparent),transparent 80%);
+  border-radius:0 0 15px 15px;
+  box-shadow:inset 0 1px var(--chrome-faint-line);
+}
+#reader-chrome #scene-current-section {
+  flex:1;
+  min-width:0;
+  padding:0;
+  overflow:hidden;
+  text-align:left;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:1.05rem;
+  color:var(--chrome-muted);
+}
+#reader-chrome button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5em;
+  min-block-size:var(--chrome-row);
+  margin:0;
+  padding:4px 9px;
+  background:transparent;
+  color:var(--chrome-ink);
+  border:0;
+  border-radius:9px;
+  text-decoration:none;
+  font-size:1rem;
+  line-height:1.15;
+}
+#reader-chrome .chapter-tools button { padding-inline:8px; }
+#reader-chrome .chrome-icon, #reader-drawer .chrome-icon {
+  display:block;
+  flex:none;
+  width:1.3em;
+  height:1.3em;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.45;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  color:var(--chrome-muted);
+}
+.chrome-disclosure[aria-expanded="true"] .chrome-icon { rotate:180deg; }
+#reader-chrome button:is(:hover,[aria-expanded="true"]), #reader-drawer .drawer-close:hover {
+  background:var(--chrome-button);
+  color:var(--chrome-ink);
+}
+#reader-chrome button:active, #reader-drawer button:active { box-shadow:inset 0 1px 6px #08060d75; }
+#reader-view #reader-chrome button:focus-visible,
+#reader-view:has(> #reader-chrome:not([hidden])) :is(#reader-index,.page-navigation,.chapter-navigation) :focus-visible,
+#reader-drawer :focus-visible {
+  outline:2px solid var(--chrome-accent);
+  outline-offset:-2px;
+}
+
+#reader-view:has(> #reader-chrome:not([hidden])) > #chapter-panel > :is(.reader-index,.page-navigation,.chapter-navigation,.reading-progress) {
+  background:var(--chrome-sheen) var(--chrome-coal);
+  color:var(--chrome-ink);
+  box-shadow:inset 0 1px var(--chrome-line);
+}
+#chapter-panel :is(.page-navigation,.chapter-navigation) button { color:var(--chrome-ink); }
+#chapter-panel :is(.page-navigation,.chapter-navigation) button:not(:disabled):hover,
+#chapter-panel #reader-index button:hover { color:var(--chrome-accent); }
+#chapter-panel #reader-index {
+  padding:8px clamp(16px,4vw,32px);
+}
+#chapter-panel #reader-index :is(button,input,summary,.index-hint) { color:var(--chrome-ink); }
+#reader-view #chapter-panel .reading-progress {
+  gap:12px;
+  font-variant-numeric:tabular-nums;
+}
+#reader-view.is-immersive #chapter-panel .reading-progress {
+  min-height:34px;
+  height:auto;
+  padding:5px 4vw max(5px,env(safe-area-inset-bottom,0px));
+}
+#reader-view #chapter-panel .reading-progress span { color:var(--chrome-muted); }
+#reader-view #chapter-panel .reading-progress progress {
+  position:static;
+  flex:1;
+  max-width:min(76%,600px);
+  height:3px;
+  border-radius:4px;
+  background:var(--chrome-line);
+}
+#reading-progress::-webkit-progress-bar { background:var(--chrome-line); }
+#reading-progress::-webkit-progress-value { background:linear-gradient(90deg,var(--chrome-accent),var(--chrome-glint),var(--chrome-accent)); }
+#reading-progress::-moz-progress-bar { background:linear-gradient(90deg,var(--chrome-accent),var(--chrome-glint),var(--chrome-accent)); }
+
+#reader-drawer {
+  --archive-ink:var(--chrome-ink);
+  --archive-muted:var(--chrome-muted);
+  --archive-line:var(--chrome-line);
+  --archive-room:var(--chrome-coal);
+  inset:0 0 0 auto;
+  margin:0;
+  width:min(540px,48vw);
+  height:100dvh;
+  border:1px solid var(--chrome-line);
+  border-radius:18px 0 0 18px;
+  color:var(--chrome-ink);
+  color-scheme:dark;
+  background:
+    radial-gradient(ellipse at 15% 96%,color-mix(in srgb,var(--chrome-tone) 42%,transparent),transparent 45%),
+    linear-gradient(15deg,transparent 80%,color-mix(in srgb,var(--chrome-glint) 25%,transparent) 85%,transparent 86%),
+    var(--chrome-sheen) var(--chrome-coal);
+  box-shadow:inset 0 1px 12px var(--chrome-faint-line),-18px 0 55px #08060ba3;
+}
+#reader-drawer[open] { animation:drawer-enter 220ms ease-out; }
+#reader-drawer::backdrop { background:color-mix(in srgb,var(--chrome-base) 38%,#07050973); }
+#reader-drawer .drawer-header {
+  padding:clamp(20px,4vw,38px) clamp(16px,3vw,28px) 14px;
+  align-items:center;
+  border-bottom:1px solid var(--chrome-faint-line);
+}
+#reader-drawer #drawer-title {
+  margin:0;
+  font:400 clamp(1.45rem,3vw,2.5rem)/1.12 Georgia,serif;
+  color:var(--chrome-muted);
+}
+#reader-drawer .drawer-heading-context {
+  display:block;
+  margin-top:.55em;
+  font-size:1rem;
+  line-height:1.35;
+}
+#reader-drawer .drawer-close {
+  display:grid;
+  flex:none;
+  place-items:center;
+  width:44px;
+  height:44px;
+  padding:0;
+  border:1px solid var(--chrome-line);
+  border-radius:50%;
+  background:var(--chrome-button);
+  color:var(--chrome-ink);
+}
+#reader-drawer .drawer-body {
+  padding:8px clamp(16px,3vw,28px) max(24px,env(safe-area-inset-bottom,0px));
+  scrollbar-color:var(--chrome-glint) var(--chrome-coal);
+}
+#reader-drawer .drawer-search { padding:14px clamp(16px,3vw,28px) 8px; color:var(--chrome-muted); }
+#reader-drawer .archive-back { align-self:start; margin:0 clamp(16px,3vw,28px); min-height:44px; }
+#reader-drawer .drawer-search input { color:var(--chrome-ink); border-color:var(--chrome-line); }
+#reader-drawer .drawer-major { border-color:var(--chrome-line); }
+#reader-drawer .drawer-section-link { border-radius:7px; padding-inline:10px; color:var(--chrome-ink); }
+#reader-drawer .drawer-episode .drawer-section-link { padding-inline-start:24px; color:var(--chrome-muted); }
+#reader-drawer :is(.drawer-section-link,[aria-current],.archive-category-label):hover,
+#reader-drawer .drawer-section-link[aria-current] { background:var(--chrome-button); color:var(--chrome-ink); }
+#reader-drawer .archive-collection h3, #reader-drawer .archive-category {
+  border:1px solid var(--chrome-faint-line);
+  border-radius:11px;
+  background:var(--chrome-button) var(--chrome-coal);
+}
+#reader-drawer .archive-collection h3 {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:44px;
+  padding:8px 14px;
+  color:var(--chrome-ink);
+}
+#reader-drawer .archive-collection .archive-count { margin-inline-start:auto; }
+#reader-drawer :is(.archive-item,.archive-caption,.archive-episode-link,.paper-link) { color:var(--chrome-ink); }
+#reader-drawer :is(.material-kind,.material-source,.archive-capture-date) { color:var(--chrome-muted); }
+#reader-drawer .archive-photo-open {
+  display:block;
+  max-width:100%;
+  border:1px solid var(--chrome-line);
+  border-radius:9px;
+  overflow:hidden;
+  background:var(--chrome-coal);
+}
+#reader-drawer .archive-album .archive-item img { border:0; box-shadow:none; }
+#reader-drawer .archive-photo-open img { width:100%; height:auto; object-fit:contain; }
+#reader-drawer .archive-intro { min-height:50px; }
+#reader-drawer .archive-timeline { background:var(--chrome-coal); }
+#reader-drawer .archive-period-jump { font-size:.95rem; }
+#reader-drawer .archive-period-jump[aria-current] {
+  color:var(--chrome-ink);
+  background:var(--chrome-button);
+  box-shadow:inset 0 -2px var(--chrome-accent);
+}
+#reader-drawer .archive-period { padding:clamp(10px,2vw,20px); }
+#reader-drawer .archive-year { font-size:clamp(1.45rem,3.6vw,2.8rem); }
+#reader-drawer .archive-period h3 { font-size:clamp(1.4rem,3.3vw,2.4rem); }
+#reader-drawer.living-archive .archive-item {
+  background:color-mix(in srgb,var(--chrome-coal) 76%,var(--chrome-tone));
+  border:1px solid var(--chrome-faint-line);
+  border-radius:7px;
+}
+#reader-drawer.living-archive .archive-period[data-epoch] :is(.archive-features,.archive-materials) {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+#reader-drawer.living-archive .archive-period[data-epoch] :is(.archive-features,.archive-materials) > .archive-item:nth-child(n) {
+  grid-column:auto;
+  transform:none;
+}
+#reader-drawer.living-archive .archive-period[data-epoch] .archive-features > .archive-item:first-child { grid-column:1 / -1; }
+@media (min-width:1051px) {
+  .chrome-surface { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"primary actions" "caption caption"; }
+  #reader-chrome .chapter-tools { box-shadow:none; }
+}
+@media (max-width:700px) {
+  #reader-chrome .reader-toolbar .toolbar-note, #reader-chrome .reader-toolbar .chrome-icon { display:none; }
+  #reader-chrome .chapter-tools {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(64px,1fr));
+    gap:2px;
+    padding-inline:8px;
+  }
+  #reader-chrome .chapter-tools button { flex-direction:column; padding:5px 2px; gap:3px; font-size:.875rem; overflow-wrap:anywhere; }
+  #reader-drawer { inset:auto 0 0; width:100%; height:94dvh; border-radius:16px 16px 0 0; }
+  #reader-drawer.living-archive { inset:0; height:100dvh; border-radius:0; }
+  #reader-drawer[open] { animation:drawer-bottom 200ms ease-out; }
+}
+@media (max-width:360px) {
+  #reader-drawer.living-archive .archive-period[data-epoch] :is(.archive-features,.archive-materials) { grid-template-columns:minmax(0,1fr); }
+}
+@media (prefers-reduced-motion:reduce) {
+  #reader-chrome,
+  #chapter-panel > :is(.reader-index,.page-navigation,.chapter-navigation,.reading-progress),
+  #reader-drawer { transition:none; }
+  #reader-drawer[open] { animation:none; }
+}
+@media(max-width:700px){#reader-view.is-immersive #reader-chrome .chrome-surface::before{block-size:max(72px,env(safe-area-inset-top,0px));}}
+
+
+@media(max-width:700px){#reader-view.is-immersive #chapter-panel .reading-progress{position:sticky;bottom:0;left:auto;right:auto;}#reader-view.is-immersive #chapter-panel .reading-progress::after{content:"";position:absolute;inset-inline:0;top:100%;block-size:96px;background:var(--chrome-coal);pointer-events:none;}}
+#reader-drawer.living-archive .drawer-body{padding-block-start:0;}
+@media(max-width:700px){body:has(> #reader-drawer.living-archive[open]) > :is(.book-app,.atmosphere){visibility:hidden;}body:has(> #reader-drawer.living-archive[open]){background:#201d21;}}

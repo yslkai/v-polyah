@@ -1,7 +1,7 @@
-/* Physical reading of Chapter III only. The approved vertical scene is untouched. */
+﻿/* Physical reading of Chapter III only. The approved vertical scene is untouched. */
 body:has(#reader-view:not(.is-immersive):not([hidden]) > #chapter-panel[data-chapter-id="chapter-3"]:not([hidden])) .book-app::before {
  background-color:#25372D;
- background-image:radial-gradient(ellipse at 27% 35%,#f0d4a442,transparent 47%),radial-gradient(ellipse at 75% 65%,#302a244a,transparent 63%),linear-gradient(105deg,#25372d9c,#25372d66 44%,#403b35aa),url('assets/paper-fibers.svg');
+ background-image:radial-gradient(ellipse at 27% 35%,#f0d4a442,transparent 47%),radial-gradient(ellipse at 75% 65%,#302a244a,transparent 63%),linear-gradient(105deg,#25372d9c,#25372d66 44%,#403b35aa),none;
  background-size:auto,auto,auto,1280px auto; background-position:center;
 }
 #reader-view:not(.is-immersive):has(> #chapter-panel[data-chapter-id="chapter-3"]:not([hidden])) { width:100%; padding:0 0 24px; }
@@ -22,7 +22,7 @@ body:has(#reader-view:not(.is-immersive):not([hidden]) > #chapter-panel[data-cha
 #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .chapter-book-stage::before,
 #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .chapter-book-stage::after {
  content:""; position:absolute; z-index:-1; pointer-events:none;
- background:#f4e6c8 url('assets/paper-fibers.svg') center / 100% 100%;
+ background:#f4e6c8 none center / 100% 100%;
  border:1px solid #ead8b378; border-radius:4px;
  box-shadow:0 12px 19px -11px #30291ed9;
 }
@@ -63,3 +63,4 @@ body:has(#reader-view:not(.is-immersive):not([hidden]) > #chapter-panel[data-cha
  #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] > .reading-progress,
  #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] > .chapter-navigation { padding-left:20px; padding-right:20px; }
 }
+

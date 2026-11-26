@@ -1,4 +1,4 @@
-/* The general archive uses the existing drawer, but has its own room. */
+﻿/* The general archive uses the existing drawer, but has its own room. */
 .reader-drawer.living-archive {
   --archive-ink:#f0e5d2;
   --archive-muted:#d1bea0;
@@ -12,7 +12,7 @@
   color:var(--archive-ink);
   border:1px solid var(--archive-line);
   border-radius:3px;
-  background:radial-gradient(ellipse at 73% 2%,#4e463155,transparent 46%),url("assets/paper-fibers.svg"),var(--archive-room);
+  background:radial-gradient(ellipse at 73% 2%,#4e463155,transparent 46%),none,var(--archive-room);
   box-shadow:0 18px 64px #040605c9;
 }
 .reader-drawer.living-archive[open] { animation:archive-appear 200ms ease-out; }
@@ -108,7 +108,7 @@
   margin:0;
   padding:.18em .23em;
   color:#252219;
-  background:var(--epoch-paper,#ddc6a1) url("assets/paper-fibers.svg");
+  background:var(--epoch-paper,#ddc6a1) none;
   font-size:clamp(1.8rem,5.3vw,5.15rem);
   line-height:1.03;
   letter-spacing:-.07em;
@@ -145,7 +145,7 @@
   padding:clamp(6px,1vw,13px);
   color:#2d261d;
   overflow-wrap:anywhere;
-  background:var(--epoch-paper,#e2c9a8) url("assets/paper-fibers.svg");
+  background:var(--epoch-paper,#e2c9a8) none;
   border:1px solid #bda17b88;
   box-shadow:0 6px 18px #0a0b0866;
 }
@@ -206,7 +206,7 @@ summary.archive-category-label::after { content:"+"; margin-inline-start:auto; c
 }
 .archive-period[data-epoch="chapter-1"] .archive-features {
   padding:clamp(12px,2vw,27px);
-  background:linear-gradient(#b69c6c55,#ba9d7444),url("assets/paper-fibers.svg");
+  background:linear-gradient(#b69c6c55,#ba9d7444),none;
   box-shadow:5px 6px #9d805047,9px 11px #0a08075e;
   border-block-start:7px solid #ae8c5e;
 }
@@ -300,3 +300,4 @@ summary.archive-category-label::after { content:"+"; margin-inline-start:auto; c
 @media(prefers-reduced-motion:reduce) {
   .reader-drawer.living-archive[open] { animation:none; }
 }
+

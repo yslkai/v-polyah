@@ -42,7 +42,7 @@
     return picks;
   }
 
-  function render(body, items, chapters, groupItems, material, onEpisode) {
+  function render(body, items, chapters, groupItems, material, onEpisode, onPeriod = () => {}) {
     const pages = [];
     const intro = node("div", "archive-intro");
     const start = chapters[0]?.period.match(/\d{4}/)?.[0];
@@ -57,6 +57,7 @@
       if (!active || active.jump.hasAttribute("aria-current")) return;
       pages.find(page => page.jump.hasAttribute("aria-current"))?.jump.removeAttribute("aria-current");
       active.jump.setAttribute("aria-current", "location");
+      onPeriod(active.id);
     }
     function select(id) {
       const active = pages.find(page => page.id === id);
@@ -134,6 +135,8 @@
         if (featuredReplacements[period.id] && group.id === "photo") remaining.sort(byDate);
         const category = node(remaining.length ? "details" : "div", "archive-category");
         const label = node(remaining.length ? "summary" : "p", "archive-category-label");
+        const icon = globalThis.BookChrome?.icon(globalThis.BookDrawer?.categoryIcon(group.id) || "page");
+        if (icon) label.append(icon);
         label.append(node("span", "", group.id === "photo" ? "Фото" : group.label),
           node("span", "archive-count", String(group.items.length)));
         category.append(label);

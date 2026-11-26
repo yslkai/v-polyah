@@ -6,11 +6,11 @@
 .chapter-tools button { border: 0; background: transparent; padding: 10px 0; min-height: 44px; font-size: .9375rem; }
 .chapter-tools button:hover { text-decoration: underline; text-underline-offset: 5px; }
 #scene-current-section { min-width: 0; flex: 1 1 200px; text-align: right; font-size: .875rem; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.reader-view.is-immersive { width: 100%; max-width: none; padding: 0 0 35px; }
+.reader-view.is-immersive { --sticky-toolbar-height:64px; width: 100%; max-width: none; padding: 0 0 35px; }
 .reader-view.is-immersive::before { display: none; }
-.is-immersive .reader-toolbar { position: sticky; top: 0; z-index: 25; height: 64px; margin: 0; padding: 10px 4vw; background: #1b2423; grid-template-columns: auto auto minmax(0,1fr); color: #e8e8dd; }
+.is-immersive .reader-toolbar { position: sticky; top: 0; z-index: 25; height: var(--sticky-toolbar-height); margin: 0; padding: 10px 4vw; background: #1b2423; grid-template-columns: auto auto minmax(0,1fr); color: #e8e8dd; }
 .is-immersive .reader-toolbar .toolbar-note { min-height: 0; max-height: 2.9em; }
-.is-immersive .chapter-tools { position: sticky; top: 64px; z-index: 24; margin: 0; padding: 5px 4vw; background: #1b2423; border-top: 1px solid #d9dccf24; }
+.is-immersive .chapter-tools { position: sticky; top: var(--sticky-toolbar-height); z-index: 24; margin: 0; padding: 5px 4vw; background: #1b2423; border-top: 1px solid #d9dccf24; }
 .is-immersive.is-leaving { animation: leave-memory 180ms ease both; }
 @keyframes leave-memory { to { opacity: 0; } }
 .is-immersive .reading-progress { position: fixed; bottom: 0; left: 0; right: 0; z-index: 26; height: 28px; gap: 0; background: #1b2423; padding: 0 4vw; justify-content: flex-end; }
@@ -211,9 +211,17 @@
   .memory-photo { width: min(135px,70%); }
   .reader-toolbar { grid-template-columns: auto auto auto; gap: 6px 12px; }
   .reader-toolbar .toolbar-note { grid-column: 1/-1; }
-  .is-immersive .reader-toolbar { height: 56px; padding: 6px 5vw; grid-template-columns: auto auto; }
+  .reader-view.is-immersive { --sticky-toolbar-height:56px; }
+  .is-immersive .reader-toolbar { padding: 6px 5vw; grid-template-columns: auto auto; }
   .is-immersive .reader-toolbar .toolbar-note { display: none; }
-  .is-immersive .chapter-tools { top: 56px; gap: 5px 17px; padding: 3px 5vw; }
+  .is-immersive .chapter-tools { gap: 5px 17px; padding: 3px 5vw; }
+  /* Back the upper edges with opaque paint without moving either sticky box. */
+  .is-immersive .reader-toolbar::before,
+  .is-immersive .chapter-tools::before {
+    content: ""; position: absolute; top: -2px; inset-inline: 0; height: 2px;
+    background-color: inherit; pointer-events: none;
+  }
+  .is-immersive .chapter-tools::before { top: -3px; } /* Outside its 1px top border. */
   .chapter-tools button { font-size: .875rem; }
   #scene-current-section { flex-basis: 100%; text-align: left; padding-bottom: 6px; font-size: .875rem; }
   .memory-period { font-size: .9375rem; letter-spacing: .08em; }

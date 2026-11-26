@@ -84,20 +84,20 @@ body:has(#reader-view:not([hidden]) > #contents-panel:not([hidden])) .book-app::
 }
 @media(max-width:700px) {
  #reader-view:has(> #contents-panel:not([hidden])) { padding:20px 16px 26px; }
- #contents-panel .contents-spread { grid-template-columns:minmax(0,1fr); border-radius:8px; }
+ #contents-panel .contents-spread { grid-template-columns:minmax(0,1fr); border-radius:8px; background:#dedbd5 url("assets/artistic/contents/contents-paper-v1.jpg") center / 100% 100% no-repeat; }
  #contents-panel .contents-spread::after { display:none; }
- #contents-panel .contents-intro { min-height:520px; padding:48px 24px 230px; border-radius:8px 8px 0 0; }
+ #contents-panel .contents-intro { min-height:0; padding:48px 24px 72px; border-radius:8px 8px 0 0; background:transparent; }
  #contents-panel .contents-author { margin-bottom:22px; }
  #contents-panel .contents-book-title { font-size:2.3rem; letter-spacing:.15em; }
  #contents-panel #contents-heading { font-size:clamp(2.4rem,9vw,3.8rem); }
  #contents-panel .contents-title-rule { margin:25px auto 30px; }
- #contents-panel .contents-page { min-height:0; padding:12px 20px 20px; border-radius:0 0 8px 8px; }
- #contents-panel .contents-entry { grid-template-columns:48px 42px minmax(0,1fr) 12px; gap:8px 10px; min-height:92px; }
- #contents-panel .contents-material { height:82px; }
+ #contents-panel .contents-page { min-height:0; padding:12px 20px 20px; border-radius:0 0 8px 8px; background:transparent; }
+ #contents-panel .contents-entry { grid-template-columns:clamp(58px,18vw,100px) 44px minmax(0,1fr) 12px; gap:10px; min-height:92px; }
+ #contents-panel .contents-material { height:90px; filter:saturate(1.18) contrast(1.08); }
  #contents-panel .contents-number { position:relative; align-self:start; margin-top:8px; font-size:2rem; }
  #contents-panel .contents-title { font-size:1.1875rem; }
  #contents-panel .contents-subtitle { font-size:.9375rem; }
- #contents-panel .contents-row-tools { position:relative; margin-left:110px; margin-right:0; gap:0 18px; }
+ #contents-panel .contents-row-tools { position:relative; margin-left:calc(clamp(58px,18vw,100px) + 64px); margin-right:0; gap:0 18px; }
  #contents-panel .contents-footer { gap:4px 20px; }
 }
 @media(prefers-reduced-motion:reduce) { #contents-panel .contents-arrow { transition:none; } }

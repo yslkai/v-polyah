@@ -3,6 +3,7 @@
   const categories = { photo: ["Фото и видео", "album"], video: ["Видео", "screening"], music: ["Музыка", "discography"],
     note: ["Заметки", "notebook"], person: ["Люди и места", "people"], appearance: ["Внешний образ", "appearance"], additional: ["Дополнительные материалы", "documents"] };
   const types = { archive: "Настоящий архив", reconstruction: "Художественный образ памяти", reflection: "Авторское размышление" };
+  const categoryIcon = id => ({photo:"image",video:"image",music:"disc",person:"folder",appearance:"folder"})[id] || "page";
   function archiveGroups(items, chapterId) {
     const selected = items.filter((item) => !chapterId || item.chapterIds?.includes(chapterId));
     return Object.entries(categories).flatMap(([id, [label, style]]) => {
@@ -24,8 +25,14 @@
       });
       dialog.addEventListener("close", () => { if (!dialog.open) this.restore(); });
     }
-    show(title, searchable) {
-      this.dialog.querySelector("h2").textContent = title;
+    show(title, searchable, subtitle) {
+      const heading = this.dialog.querySelector("h2");
+      heading.textContent = title;
+      if (subtitle) {
+        const context = document.createElement("span"); context.className = "drawer-heading-context";
+        context.textContent = " " + subtitle;
+        heading.append(context);
+      }
       this.dialog.querySelector(".drawer-search").hidden = !searchable;
       this.search.value = "";
       if (!this.dialog.open) {
@@ -49,9 +56,14 @@
       this.archiveLayout?.dispose();
       this.archiveLayout = null;
       this.dialog.classList.remove("living-archive");
+      this.dialog.querySelector(".archive-back")?.remove();
+    }
+    context(id) {
+      globalThis.BookChrome?.paint(this.dialog,globalThis.BookChrome.drawerPalette(id));
     }
     sections(chapter, activeId) {
       this.clearArchive();
+      this.context(chapter.id);
       this.body.replaceChildren();
       const list = document.createElement("ol"); list.className = "drawer-sections";
       for (const section of chapter.sections) {
@@ -87,6 +99,7 @@
       this.clearArchive();
       this.body.replaceChildren();
       const groups = archiveGroups(items, chapter.id);
+      this.context(chapter.id);
       if (!groups.length) {
         const message = document.createElement("p"); message.className = "archive-empty";
         message.textContent = "В этой главе пока нет опубликованных архивных материалов.";
@@ -97,16 +110,29 @@
       all.addEventListener("click", () => this.openGeneralArchive(items, chapters, chapter.id));
       this.body.append(all);
       this.collections(groups,this.body);
-      this.show(`Архив · ${BookLibrary.chapterLabel(chapter)}`,false);
+      this.show("Архив",false,`Глава ${chapter.roman} · ${BookLibrary.chapterLabel(chapter)}`);
     }
     openGeneralArchive(items, chapters, selectedId) {
       this.clearArchive();
       this.body.replaceChildren();
       this.dialog.classList.add("living-archive");
+      this.context(selectedId);
       this.archiveLayout = BookLivingArchive.render(this.body, items, chapters, archiveGroups,
         (item, group) => this.material(item, group), event => {
           this.close(); this.onSelect(event.chapterId, undefined, event.heading);
-        });
+        }, id => this.context(id));
+      if (selectedId) {
+        const chapter = chapters.find(entry => entry.id === selectedId);
+        if (chapter) {
+          const back = document.createElement("button"); back.type = "button"; back.className = "paper-link archive-back";
+          back.textContent = "К архиву главы";
+          back.addEventListener("click", () => {
+            this.archive(items,chapter,chapters);
+            this.body.querySelector("button")?.focus({preventScroll:true});
+          });
+          this.body.before(back);
+        }
+      }
       this.show("Живой архив", false);
       this.archiveLayout.select(selectedId);
     }
@@ -140,7 +166,12 @@
     collections(groups,host){
       for (const group of groups) {
         const section = document.createElement("section"); section.className = `archive-collection archive-${group.style}`;
-        const title = document.createElement("h3"); title.textContent = group.label; section.append(title);
+        const title = document.createElement("h3");
+        const icon = globalThis.BookChrome?.icon(categoryIcon(group.id));
+        if (icon) title.append(icon);
+        const name = document.createElement("span"); name.textContent = group.label;
+        const count = document.createElement("span"); count.className = "archive-count"; count.textContent = String(group.items.length);
+        title.append(name,count); section.append(title);
         for (const item of group.items) {
           if (item.eventId && !section.querySelector('[data-event-id="' + item.eventId + '"]')) {
             const heading = document.createElement("div"); heading.className = "album-event"; heading.dataset.eventId = item.eventId;
@@ -162,5 +193,5 @@
       }
     }
   }
-  globalThis.BookDrawer = Object.freeze({ ReaderDrawer, archiveGroups, materialTypes: types });
+  globalThis.BookDrawer = Object.freeze({ ReaderDrawer, archiveGroups, materialTypes: types, categoryIcon });
 })();

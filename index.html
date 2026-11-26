@@ -1,9 +1,9 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'none'; img-src 'self' data: blob:; connect-src 'self'; font-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#252b27">
     <meta name="description" content="Интерактивная автобиографическая книга. Обложка, воспоминания и начало истории.">
@@ -34,6 +34,7 @@
     <link rel="stylesheet" href="chapter-five-book.css">
     <link rel="stylesheet" href="chapter-six.css">
     <link rel="stylesheet" href="chapter-six-local.css">
+    <link rel="stylesheet" href="reader-chrome.css">
     <script src="vendor/marked.umd.js" defer></script>
     <script src="vendor/purify.min.js" defer></script>
     <script src="scripts/content.js" defer></script>
@@ -66,9 +67,22 @@
     <script src="scripts/living-archive.js" defer></script>
     <script src="scripts/reader-drawer.js" defer></script>
     <script src="scripts/cover-screen.js" defer></script>
+    <script src="scripts/reader-chrome.js" defer></script>
+    <script src="scripts/book-index.js" defer></script>
     <script src="scripts/app.js" defer></script>
   </head>
   <body>
+    <svg class="chrome-icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+      <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5v15M3 4c4-1 6-.5 9 1 3-1.5 5-2 9-1v15c-4-1-6-.5-9 1-3-1.5-5-2-9-1z"/></symbol>
+      <symbol id="icon-contents" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01"/></symbol>
+      <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+      <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 5h7l3 3h8v11H3z"/></symbol>
+      <symbol id="icon-page" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></symbol>
+      <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 17 5-6 5 5 3-3 5 5m-6-10h.01"/></symbol>
+      <symbol id="icon-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M6 12a6 6 0 0 1 6-6m0 12a6 6 0 0 0 6-6"/></symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    </svg>
     <div class="atmosphere" id="atmosphere" aria-hidden="true"><div class="atmosphere-layer"></div><div class="atmosphere-layer"></div></div>
     <main class="book-app">
       <section class="cover-view" id="cover-view" aria-label="Обложка книги">
@@ -86,11 +100,25 @@
 
       <section class="reader-view" id="reader-view" aria-label="Открытая книга" hidden>
         <nav class="reader-toolbar" aria-label="Управление книгой">
-          <button class="text-button" id="close-book" type="button">Закрыть книгу</button>
-          <button class="text-button" id="show-contents" type="button">Содержание</button>
+          <button class="text-button" id="close-book" type="button"><svg class="chrome-icon" aria-hidden="true"><use href="#icon-book"/></svg><span>Закрыть книгу</span></button>
+          <button class="text-button" id="show-contents" type="button"><svg class="chrome-icon" aria-hidden="true"><use href="#icon-contents"/></svg><span>Содержание</span></button>
           <button class="text-button" id="open-archive" type="button">Живой архив</button>
           <span class="toolbar-note" id="reading-context">Начало истории</span>
         </nav>
+        <header class="reader-chrome" id="reader-chrome" hidden>
+          <div class="chrome-surface">
+            <nav class="chapter-tools" id="chapter-tools" aria-label="Чтение и материалы главы" hidden>
+              <button id="open-sections" type="button" aria-haspopup="dialog"><svg class="chrome-icon" aria-hidden="true"><use href="#icon-layers"/></svg><span>Разделы</span></button>
+              <button id="chapter-archive" type="button" aria-haspopup="dialog"><svg class="chrome-icon" aria-hidden="true"><use href="#icon-folder"/></svg><span>Архив</span></button>
+              <button id="toggle-reader-mode" type="button"><svg class="chrome-icon" aria-hidden="true"><use href="#icon-book"/></svg><span>Книжный режим</span></button>
+              <button id="open-page-jump" type="button" aria-controls="reader-index" aria-expanded="false" hidden><svg class="chrome-icon" aria-hidden="true"><use href="#icon-page"/></svg><span>К странице</span></button>
+            </nav>
+            <button id="toggle-reader-controls" class="chrome-disclosure" type="button" aria-controls="chapter-tools" aria-expanded="false">
+              <span class="chrome-sr-only">Управление чтением. </span><span id="scene-current-section"></span>
+              <svg class="chrome-icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+            </button>
+          </div>
+        </header>
         <section id="preface-panel" aria-labelledby="preface-heading">
         <div class="book-spread preface-spread">
           <div class="preface-paper" aria-hidden="true"></div>
@@ -150,12 +178,6 @@
         </section>
 
         <section id="chapter-panel" aria-label="Чтение главы" hidden>
-          <nav class="chapter-tools" id="chapter-tools" aria-label="Чтение и материалы главы">
-            <button id="open-sections" type="button">Разделы</button>
-            <button id="chapter-archive" type="button">Архив</button>
-            <button id="toggle-reader-mode" type="button">Книжный режим</button>
-            <span id="scene-current-section"></span>
-          </nav>
           <section id="scene-shell" aria-label="Художественное пространство главы" hidden>
             <div class="memory-stage">
               <header id="memory-hero" class="memory-hero"></header>
@@ -163,7 +185,7 @@
               <div id="memory-artwork" class="memory-artwork"></div>
             </div>
           </section>
-          <details class="reader-index" id="reader-index">
+          <details class="reader-index" id="reader-index" hidden>
             <summary><span id="current-section">Начало главы</span><span class="index-hint">Разделы и страницы</span></summary>
             <div class="reader-index-body">
               <nav id="chapter-sections" aria-label="Разделы текущей главы"></nav>
@@ -206,7 +228,7 @@
     </main>
 
     <dialog id="reader-drawer" class="reader-drawer" aria-labelledby="drawer-title">
-      <header class="drawer-header"><h2 id="drawer-title"></h2><button type="button" class="drawer-close" aria-label="Закрыть панель">Закрыть</button></header>
+      <header class="drawer-header"><h2 id="drawer-title"></h2><button type="button" class="drawer-close" aria-label="Закрыть панель"><svg class="chrome-icon" aria-hidden="true"><use href="#icon-close"/></svg></button></header>
       <label class="drawer-search">Найти эпизод<input id="section-search" type="search" placeholder="Поиск по заголовкам" autocomplete="off"></label>
       <div class="drawer-body"></div>
     </dialog>
@@ -226,3 +248,4 @@
     <noscript><p class="noscript-note">Для открытия интерактивной книги включите JavaScript в браузере.</p></noscript>
   </body>
 </html>
+

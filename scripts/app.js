@@ -10,6 +10,9 @@
   const photoButton = $("open-photo");
   const dialog = $("photo-dialog");
   const panels = { preface: $("preface-panel"), contents: $("contents-panel"), chapter: $("chapter-panel") };
+  const chrome = $("reader-chrome"), chromeSurface = chrome.querySelector(".chrome-surface");
+  const primaryTools = reader.querySelector(".reader-toolbar"), chapterTools = $("chapter-tools");
+  const disclosure = $("toggle-reader-controls"), pageJump = $("open-page-jump");
   const paginator = new BookPagination($("chapter-viewport"), $("chapter-flow"));
   const atmosphere = new BookMood.BookAtmosphere(BookSettings, document.documentElement,
     [...$("atmosphere").children]);
@@ -22,10 +25,14 @@
     });
   let panelName = "preface";
   let bookPromise = null;
+  let sourcePromise = null;
+  const preparedRequests = new Map();
+  let lastPrepared = null;
   let book = null;
   let currentChapter = null;
   let currentAnchor = { block: 0, offset: 0 };
   let busy = false;
+  let navigation = 0;
   let switching = false;
   let coverTrigger = openButton;
   const coverScreen = globalThis.BookCoverScreen?.create(cover, openButton);
@@ -35,16 +42,16 @@
     (anchor) => {
       if (panelName !== "chapter" || readMode !== "immersive" || busy || drawer.dialog.open || gallery.dialog.open) return;
       currentAnchor = anchor; updatePosition(true);
-    }, (id, sectionId, sceneId) => perform(() => showChapter(id, currentAnchor, { sectionId, sceneId })));
+    }, (id, sectionId, sceneId) => navigateChapter(id, currentAnchor, { sectionId, sceneId }));
   const drawer = new BookDrawer.ReaderDrawer($("reader-drawer"),
-    (id, sectionId, sectionTitle) => perform(() => showChapter(id, currentAnchor, { sectionId, sectionTitle })),
+    (id, sectionId, sectionTitle) => navigateChapter(id, currentAnchor, { sectionId, sectionTitle }),
     (locked, resized) => {
       memory.pause(locked || gallery.dialog.open);
-      if (!locked && (readMode === "book" || resized)) reflow();
+      if (!locked && (readMode === "book" || resized || memory.geometryDirty)) reflow();
     }, (items, id, trigger) => gallery.open(items, id, trigger));
   const gallery = new BookPhotos.PhotoViewer($("gallery-dialog"), (locked, resized) => {
     memory.pause(locked || drawer.dialog.open);
-    if (!locked && (readMode === "book" || resized)) reflow();
+    if (!locked && (readMode === "book" || resized || memory.geometryDirty)) reflow();
   });
   memory.onPhoto = (items, id, trigger, version) => gallery.open(items, id, trigger, version);
 
@@ -76,16 +83,53 @@
   let saved = progressStore.read();
   $("resume-reading").hidden = !saved;
 
-  async function ensureBook() {
+  async function fetchReadingResource(url, decode) {
+    if (location.protocol === "file:") throw new Error("Для чтения глав запустите start.cmd и откройте http://localhost:8000.");
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = controller && setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch(url, {signal:controller?.signal,cache:"no-cache"});
+      if (!response.ok) throw new Error(`Не удалось загрузить текст (${response.status}). Попробуйте снова.`);
+      return await decode(response);
+    } catch (error) {
+      if (controller?.signal.aborted) throw new Error("Загрузка текста заняла слишком много времени. Попробуйте снова.");
+      if (error?.name === "SyntaxError") throw new Error("Получен повреждённый файл главы. Попробуйте снова.");
+      if (error?.name === "TypeError") throw new Error("Не удалось получить текст. Проверьте соединение и попробуйте снова.");
+      throw error;
+    } finally { if (controller) clearTimeout(timer); }
+  }
+
+  function loadSource() {
+    if (!sourcePromise) sourcePromise = fetchReadingResource(window.BookIndex?.source || config.source,
+      async response => (await response.text()).replace(/\r\n?/g, "\n"))
+      .catch(error => { sourcePromise = null; throw error; });
+    return sourcePromise;
+  }
+
+  function loadPrepared(chapter, revision) {
+    const url = BookLibrary.preparedPath(chapter, revision);
+    if (lastPrepared?.url === url) return lastPrepared;
+    if (!preparedRequests.has(url)) {
+      const request = fetchReadingResource(url, response => response.json())
+        .then(payload => BookLibrary.verifyPrepared(chapter, revision, payload))
+        .then(html => ({url,html}))
+        .finally(() => preparedRequests.delete(url));
+      preparedRequests.set(url,request);
+    }
+    return preparedRequests.get(url);
+  }
+
+  function prefetchSource() {
+    if (!window.BookIndex?.preparedRevision) loadSource().catch(() => {});
+  }
+
+  function ensureBook() {
+    if (book) return book;
     if (!bookPromise) {
       bookPromise = (async () => {
-        if (location.protocol === "file:") throw new Error("Для чтения глав запустите start.cmd и откройте http://localhost:8000.");
-        $("app-status").textContent = "Подготавливаем страницы…";
-        const response = await fetch(config.source);
-        if (!response.ok) throw new Error(`Не удалось загрузить книгу (${response.status}). Попробуйте снова.`);
-        book = BookLibrary.parseBook(await response.text(), marked, BookSettings.chapters);
-        renderContents();
-        return book;
+        book = window.BookIndex || BookLibrary.parseBook(await loadSource(), marked, BookSettings.chapters);
+        try { renderContents(); return book; }
+        catch (error) { book = null; throw error; }
       })().catch((error) => { bookPromise = null; throw error; });
     }
     return bookPromise;
@@ -122,7 +166,7 @@
       arrow.textContent = "›";
       arrow.setAttribute("aria-hidden", "true");
       button.append(material, number, copy, arrow);
-      button.addEventListener("click", () => perform(() => showChapter(chapter.id, saved?.positions[chapter.id])));
+      button.addEventListener("click", () => navigateChapter(chapter.id, saved?.positions[chapter.id]));
       item.append(button);
       const state = document.createElement("span");
       state.className = "contents-reading-state";
@@ -130,13 +174,13 @@
       const tools = document.createElement("div"); tools.className = "contents-row-tools";
       const beginning = document.createElement("button");
       beginning.type = "button"; beginning.className = "contents-beginning"; beginning.textContent = "С начала";
-      beginning.addEventListener("click", () => perform(() => showChapter(chapter.id)));
+      beginning.addEventListener("click", () => navigateChapter(chapter.id));
       tools.append(beginning);
       if (chapter.sections.length) {
         const summary = document.createElement("button"); summary.type = "button"; summary.className = "contents-sections-trigger";
         const majorCount = chapter.sections.filter((section) => section.level === 2).length;
         summary.textContent = `Разделы · ${majorCount || chapter.sections.length}`;
-        summary.addEventListener("click", () => drawer.sections(chapter, BookSections.currentSection(sections, currentAnchor)?.id));
+        summary.addEventListener("click", () => perform(() => drawer.sections(chapter, BookSections.currentSection(sections, currentAnchor)?.id)));
         tools.append(summary);
       }
       item.append(tools);
@@ -178,9 +222,10 @@
     const section = BookSections.currentSection(sections, currentAnchor);
     $("current-section").textContent = section?.title || "Начало главы";
     $("current-section").title = $("current-section").textContent;
-    $("scene-current-section").textContent = $("current-section").textContent;
+    const caption = section?.title || BookLibrary.titleLines(currentChapter).title;
+    if ($("scene-current-section").textContent !== caption) $("scene-current-section").textContent = caption;
     $("open-sections").hidden = !sections.length;
-    syncBookPrint();
+    if (readMode === "book") syncBookPrint();
     BookSections.markSections($("chapter-sections"), section?.id);
     $("page-number-label").textContent = paginator.leaves === 1 ? "Страница" : "Разворот";
     $("reader-index").querySelector(".index-hint").textContent = sections.length ? "Разделы и страницы"
@@ -192,7 +237,23 @@
       $("page-jump-error").hidden = true;
     }
     $("page-total").textContent = `из ${paginator.count}`;
+    pageJump.querySelector("span").textContent = paginator.leaves === 1 ? "К странице" : "К развороту";
     syncContents();
+  }
+
+  function setPageJump(open) {
+    const index = $("reader-index");
+    index.open = open;
+    index.hidden = !open;
+    pageJump.setAttribute("aria-expanded", String(open));
+  }
+
+  function setReaderControls(open) {
+    const moveFocus = !open && (chapterTools.contains(document.activeElement) || $("reader-index").contains(document.activeElement));
+    chapterTools.hidden = !open;
+    disclosure.setAttribute("aria-expanded", String(open));
+    if (!open) setPageJump(false);
+    if (moveFocus) disclosure.focus({preventScroll:true});
   }
 
   function showPanel(name) {
@@ -206,27 +267,56 @@
     reader.dataset.mode = name === "chapter" ? readMode : "physical";
     reader.classList.toggle("is-immersive", name === "chapter" && readMode === "immersive");
     $("open-archive").hidden = name === "chapter";
+    if (name === "chapter") chromeSurface.prepend(primaryTools);
+    else {
+      reader.prepend(primaryTools);
+      BookChrome.paint(reader,"neutral");
+    }
+    chrome.hidden = name !== "chapter";
+    setReaderControls(false);
     reader.classList.remove("panel-entering");
     // No scale transforms here: column measurements remain in CSS pixels.
     void reader.offsetWidth;
     reader.classList.add("panel-entering");
   }
 
-  async function perform(action) {
-    if (busy || switching || turner.active || drawer.dialog.open || gallery.dialog.open) return;
-    memory.flush();
-    busy = true;
+  function stopPreparation() {
+    navigation++;
+    busy = false;
     $("app-status").textContent = "";
+    reader.setAttribute("aria-busy", String(turner.active));
+  }
+
+  async function perform(action, loading = "") {
+    if (switching || turner.active || drawer.dialog.open || gallery.dialog.open || dialog.open) return;
+    memory.flush();
+    const intent = ++navigation;
+    busy = true;
+    $("app-status").textContent = loading;
     reader.setAttribute("aria-busy", "true");
-    try { await action(); $("app-status").textContent = ""; }
-    catch (error) { $("app-status").textContent = error.message || "Не удалось открыть страницу. Попробуйте снова."; }
-    finally { busy = false; reader.setAttribute("aria-busy", "false"); }
+    try {
+      await action(intent);
+      if (intent === navigation) $("app-status").textContent = "";
+    } catch (error) {
+      if (intent === navigation) $("app-status").textContent = error.message || "Не удалось открыть страницу. Попробуйте снова.";
+    } finally {
+      if (intent === navigation) {
+        busy = false; reader.setAttribute("aria-busy", String(turner.active));
+      }
+    }
+  }
+
+  function navigateChapter(id, anchor, options) {
+    return perform(intent => showChapter(id, anchor, options, intent), "Подготавливаем страницы…");
   }
 
   function remember(preserveAnchor = false, persist = true) {
     if (panelName !== "chapter" || !currentChapter) return;
     if (!preserveAnchor) currentAnchor = readMode === "immersive" ? memory.locate() : paginator.anchor();
     atmosphere.follow(currentAnchor);
+    const blocks = readMode === "immersive" ? memory.blocks : paginator.blocks;
+    BookChrome.paint(reader,BookChrome.readingPalette(currentChapter.id,blocks?.[currentAnchor.block]?.element,
+      atmosphere.current,currentAnchor.sceneId));
     if (persist) saved = progressStore.write(currentChapter.id, currentAnchor, saved);
     $("resume-reading").hidden = false;
     syncChapterIndex();
@@ -253,27 +343,30 @@
     if (readMode === 'book') turner.prime();
   }
 
-  async function showContents() {
+  async function showContents(intent) {
     await ensureBook();
+    if (intent !== navigation) return;
     syncContents();
     showPanel("contents");
     $("contents-heading").focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  async function showChapter(id, anchor = { block: 0, offset: 0 }, options = {}) {
+  async function showChapter(id, anchor = { block: 0, offset: 0 }, options = {}, intent) {
     await ensureBook();
+    if (intent !== navigation) return;
     const chapter = book.chapters.find((item) => item.id === id);
-    if (!chapter) { await showContents(); return; }
+    if (!chapter) { await showContents(intent); return; }
     if (options.sectionTitle) options.sectionId = chapter.sections.find(section => section.title === options.sectionTitle)?.id;
     const differentChapter = currentChapter !== chapter;
     // Same chapter: reuse measured geometry, text nodes and photographic scenes.
-    if (!differentChapter && panelName === "chapter" && !options.modeSwitch) {
+    if (!differentChapter && panelName === "chapter" && reader.dataset.mode === readMode && !options.modeSwitch) {
       const target = sections.find(section => section.id === options.sectionId);
       const destination = target ? { block: target.block, offset: 0, ...(options.sceneId ? { sceneId: options.sceneId } : {}) } : anchor;
       $("chapter-flow").querySelectorAll(".section-target").forEach(element => element.classList.remove("section-target"));
       if (target) target.element.classList.add("section-target");
-      $("reader-index").open = false;
+      if (options.sectionId) setReaderControls(false);
+      else setPageJump(false);
       if (readMode === "immersive") currentAnchor = memory.jump(destination);
       else {
         const index = paginator.indexForAnchor(destination);
@@ -283,12 +376,26 @@
       (target?.element || $("chapter-flow")).focus({ preventScroll: true });
       return;
     }
+    const previousMode = readMode, nextMode = options.modeSwitch || readMode;
     const canTurn = readMode === "book" && !memory.active && !options.modeSwitch && !reader.hidden && panelName === "chapter" && (differentChapter || options.sectionId) && currentChapter;
     const requestedSection = !differentChapter && sections.find((section) => section.id === options.sectionId);
     const direction = !currentChapter || (differentChapter ? chapter.number > currentChapter.number : requestedSection?.block >= currentAnchor.block) ? 1 : -1;
     const prepared = document.createElement("article");
     if (differentChapter) {
-      BookLibrary.renderMarkdown(chapter.raw, prepared, marked, DOMPurify);
+      if (book.preparedRevision) {
+        const resource = await loadPrepared(chapter, book.preparedRevision);
+        if (intent !== navigation) return;
+        BookLibrary.renderHTML(resource.html, prepared, DOMPurify);
+        lastPrepared = resource;
+      } else {
+        const source = chapter.raw === undefined ? await loadSource() : null;
+        if (intent !== navigation) return;
+        if (source !== null && source.length !== book.chapters.at(-1).end) {
+          sourcePromise = null;
+          throw new Error("Текст книги не соответствует оглавлению. Обновите страницу и попробуйте снова.");
+        }
+        BookLibrary.renderMarkdown(chapter.raw ?? source.slice(chapter.start, chapter.end), prepared, marked, DOMPurify);
+      }
       // Editorial title overrides are presentation metadata. Paragraphs are untouched.
       const title = prepared.querySelector("h1");
       if (title && chapter.primaryTitle !== chapter.sourcePrimaryTitle) {
@@ -305,11 +412,12 @@
           title.append(caption);
         }
       }
-      await Promise.all([...prepared.querySelectorAll("img")].map((image) => image.decode().catch(() => {})));
     }
-    await document.fonts.ready;
-    $("reader-index").open = false;
+    setReaderControls(false);
+    let mounting = false;
     const prepareChapter = () => {
+      mounting = true;
+      readMode = nextMode;
       if (memory.active) memory.unmount($("chapter-viewport"));
       if (differentChapter) {
         globalThis.BookSix?.unmountBook($("chapter-flow"));
@@ -322,9 +430,9 @@
       reader.dataset.mode = readMode; reader.classList.toggle("is-immersive", readMode === "immersive");
       $("scene-shell").hidden = readMode !== "immersive";
       $("reading-spread").hidden = readMode === "immersive";
-      $("reader-index").hidden = readMode === "immersive";
+      pageJump.hidden = readMode === "immersive";
       $("chapter-panel").querySelector(".page-navigation").hidden = readMode === "immersive";
-      $("toggle-reader-mode").textContent = readMode === "immersive" ? "Книжный режим" : "Художественный режим";
+      $("toggle-reader-mode").querySelector("span").textContent = readMode === "immersive" ? "Книжный режим" : "Художественный режим";
       $("chapter-viewport").setAttribute("aria-label", BookLibrary.chapterLabel(chapter));
       BookDayScenes.bookIllustration($("chapter-flow"),chapter.id,readMode==='book',memory.onPhoto);
       atmosphere.bindChapter(chapter, $("chapter-flow"));
@@ -352,9 +460,27 @@
       }
       if (readMode === "book") syncBookPrint();
     };
-    const commitChapter = () => { $("reading-context").textContent = `${BookLibrary.chapterLabel(chapter)} · ${chapter.period}`; updatePosition(true); };
-    if (canTurn) await turner.run(direction, prepareChapter, { simple: !differentChapter, chapter:chapter.id, finalize:commitChapter });
-    else { prepareChapter(); commitChapter(); }
+    const commitChapter = () => {
+      $("reading-context").textContent = `${BookLibrary.chapterLabel(chapter)} · ${chapter.period}`;
+      updatePosition(true, false);
+      saved = progressStore.write(chapter.id, currentAnchor, saved);
+      if (options.modeSwitch) try { storage.setItem(MemorySettings.modeKey, readMode); } catch {}
+    };
+    try {
+      if (canTurn) await turner.run(direction, prepareChapter, { simple: !differentChapter, chapter:chapter.id, finalize:commitChapter });
+      else { prepareChapter(); commitChapter(); }
+    } catch (error) {
+      if (mounting) {
+        readMode = previousMode; currentChapter = null; sections = [];
+        currentAnchor = saved?.last.anchor || { block:0, offset:0 };
+        showPanel("contents"); syncContents();
+        $("resume-reading").hidden = !saved;
+        $("contents-heading").focus({preventScroll:true});
+        window.scrollTo({top:0,behavior:"instant"});
+      }
+      throw error;
+    }
+    if (intent !== navigation) return;
     if (readMode === "book") { $("chapter-viewport").focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: "instant" }); }
     else { $("chapter-flow").tabIndex = -1; (currentAnchor.block ? $("chapter-flow") : $("memory-hero").querySelector("h1")).focus({ preventScroll: true }); }
   }
@@ -362,7 +488,7 @@
   async function goToPage(index) {
     if (busy || switching || turner.active || panelName !== "chapter" || dialog.open || gallery.dialog.open) return;
     const target = Math.max(0, Math.min(index, paginator.count - 1));
-    $("reader-index").open = false;
+    setPageJump(false);
     if (target !== paginator.index) {
       const distance = target - paginator.index;
       await pageTransaction(Math.sign(distance), target, Math.abs(distance)>1);
@@ -425,10 +551,17 @@
     coverTrigger = event.currentTarget;
     $("cover-status").textContent = "";
     showPanel("preface");
-    if (!coverScreen) { await switchView(cover, reader, heading); return; }
+    if (!coverScreen) {
+      await switchView(cover, reader, heading);
+      prefetchSource();
+      return;
+    }
     switching = true;
     try { await coverScreen.open(reader, panels.preface.querySelector(".preface-spread"), heading); }
-    finally { switching = false; }
+    finally {
+      switching = false;
+      if (!reader.hidden) prefetchSource();
+    }
   }
 
   function closePhoto() { dialog.close(); }
@@ -437,8 +570,11 @@
   openButton.addEventListener("click", openBook);
   document.querySelector("#cover-open").addEventListener("click", openBook);
   document.querySelector("#close-book").addEventListener("click", async () => {
-    if (busy || switching || turner.active) return;
+    if (switching || turner.active || drawer.dialog.open || gallery.dialog.open || dialog.open) return;
+    stopPreparation();
     atmosphere.reset();
+    setReaderControls(false);
+    BookChrome.paint(reader,"neutral");
     memory.pause(true);
     await switchView(reader, cover, coverTrigger);
     if (memory.active) memory.unmount($("chapter-viewport"));
@@ -450,9 +586,10 @@
     if (!last) return;
     coverTrigger = event.currentTarget;
     $("cover-status").textContent = "";
+    const intent = ++navigation;
     switching = true; busy = true;
     try {
-      const restore = async () => { await ensureBook(); await document.fonts.ready; await showChapter(last.chapterId,last.anchor); };
+      const restore = () => showChapter(last.chapterId,last.anchor,{},intent);
       if (coverScreen) await coverScreen.direct(reader, restore,
         () => readMode === "immersive" ? $("memory-hero").querySelector("h1") : $("chapter-viewport"));
       else { await ensureBook(); cover.hidden=true; reader.hidden=false; await restore(); }
@@ -461,10 +598,11 @@
     } finally { switching = false; busy = false;  }
   });
   ["show-contents", "preface-contents", "chapter-contents"].forEach((id) => {
-    $(id).addEventListener("click", () => perform(showContents));
+    $(id).addEventListener("click", () => perform(showContents, "Открываем оглавление…"));
   });
   $("return-preface").addEventListener("click", () => {
-    if (busy || switching || turner.active) return;
+    if (switching || turner.active) return;
+    stopPreparation();
     showPanel("preface"); heading.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "instant" });
   });
@@ -473,24 +611,46 @@
     continuation.focus({ preventScroll: true });
     continuation.scrollIntoView({ block: "start" });
   });
-  $("begin-reading").addEventListener("click", () => perform(async () => {
-    await ensureBook(); await showChapter(book.chapters[0].id);
-  }));
+  $("begin-reading").addEventListener("click", () => perform(async intent => {
+    const data = await ensureBook();
+    if (intent === navigation) await showChapter(data.chapters[0].id, undefined, {}, intent);
+  }, "Подготавливаем страницы…"));
   $("previous-page").addEventListener("click", () => turnPage(-1));
   $("next-page").addEventListener("click", () => turnPage(1));
-  $("toggle-reader-mode").addEventListener("click", () => perform(async () => {
-    readMode = readMode === "immersive" ? "book" : "immersive";
-    try { storage.setItem(MemorySettings.modeKey, readMode); } catch {}
-    await showChapter(currentChapter.id, currentAnchor, { modeSwitch: true });
-  }));
-  $("open-sections").addEventListener("click", () => {
-    if (!busy && !turner.active) drawer.sections(currentChapter, BookSections.currentSection(sections, currentAnchor)?.id);
+  disclosure.addEventListener("click", (event) => {
+    if (panelName !== "chapter" || busy || switching || turner.active) return;
+    const open = chapterTools.hidden;
+    setReaderControls(open);
+    // The actions sit above the disclosure in the mobile layout.
+    if (open && event.detail === 0) chapterTools.querySelector("button:not([hidden])")?.focus({preventScroll:true});
   });
-  $("open-archive").addEventListener("click", () => perform(async()=>{await ensureBook();drawer.archive(LivingArchiveData,null,book.chapters);}));
-  $("chapter-archive").addEventListener("click", () => { if (!busy && !turner.active) drawer.archive(LivingArchiveData, currentChapter,book.chapters); });
-  $("contents-resume").addEventListener("click", () => perform(async () => {
-    if (saved?.last) await showChapter(saved.last.chapterId, saved.last.anchor);
-  }));
+  pageJump.addEventListener("click", () => {
+    if (!busy && !turner.active && readMode === "book" && !chapterTools.hidden) {
+      setPageJump($("reader-index").hidden);
+      if (!$("reader-index").hidden) $("page-number").focus({preventScroll:true});
+    }
+  });
+  $("reader-index").addEventListener("toggle", () => {
+    if (!$("reader-index").open && !$("reader-index").hidden) {
+      setPageJump(false);
+      pageJump.focus({preventScroll:true});
+    }
+  });
+  $("toggle-reader-mode").addEventListener("click", () => {
+    const modeSwitch = readMode === "immersive" ? "book" : "immersive";
+    perform(intent => showChapter(currentChapter.id, currentAnchor, { modeSwitch }, intent), "Подготавливаем страницы…");
+  });
+  $("open-sections").addEventListener("click", () => {
+    perform(() => drawer.sections(currentChapter, BookSections.currentSection(sections, currentAnchor)?.id));
+  });
+  $("open-archive").addEventListener("click", () => perform(async intent => {
+    await ensureBook();
+    if (intent === navigation) drawer.archive(LivingArchiveData,null,book.chapters);
+  }, "Открываем архив…"));
+  $("chapter-archive").addEventListener("click", () => perform(() => drawer.archive(LivingArchiveData,currentChapter,book.chapters)));
+  $("contents-resume").addEventListener("click", () => {
+    if (saved?.last) navigateChapter(saved.last.chapterId,saved.last.anchor);
+  });
   $("page-jump").addEventListener("submit", async (event) => {
     event.preventDefault();
     if (busy || switching || turner.active) return;
@@ -507,15 +667,17 @@
     catch (error) { $("app-status").textContent = error.message; }
   });
   for (const [id, direction] of [["previous-chapter", -1], ["next-chapter", 1]]) {
-    $(id).addEventListener("click", () => perform(async () => {
+    $(id).addEventListener("click", () => {
       const index = book.chapters.indexOf(currentChapter) + direction;
-      if (book.chapters[index]) await showChapter(book.chapters[index].id);
-    }));
+      if (book.chapters[index]) navigateChapter(book.chapters[index].id);
+    });
   }
   document.addEventListener("keydown", (event) => {
     if (reader.hidden || panelName !== "chapter" || dialog.open || drawer.dialog.open || gallery.dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
         event.target.closest("input, textarea, select, form, .reader-index[open], [contenteditable], [role=textbox], [role=slider]")) return;
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    if (event.key === "Escape" && !chapterTools.hidden && chrome.contains(event.target)) {
+      event.preventDefault(); setReaderControls(false); disclosure.focus({preventScroll:true});
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault(); turnPage(event.key === "ArrowLeft" ? -1 : 1);
     }
   });
@@ -531,7 +693,7 @@
   function reflow() {
     if (reader.hidden || panelName !== "chapter") return;
     if (drawer.dialog.open || gallery.dialog.open) return;
-    if (readMode === "immersive") { memory.reflow(currentAnchor); return; }
+    if (readMode === "immersive") { memory.reflow(); return; }
     const size = viewportSize();
     if (!size || size === lastSize) return;
     clearTimeout(resizeTimer);
