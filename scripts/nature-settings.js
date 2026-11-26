@@ -1,0 +1,3 @@
+window.NatureSceneSettings = {
+  "enabled": false
+};

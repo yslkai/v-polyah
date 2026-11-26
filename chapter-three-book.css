@@ -1,0 +1,65 @@
+/* Physical reading of Chapter III only. The approved vertical scene is untouched. */
+body:has(#reader-view:not(.is-immersive):not([hidden]) > #chapter-panel[data-chapter-id="chapter-3"]:not([hidden])) .book-app::before {
+ background-color:#25372D;
+ background-image:radial-gradient(ellipse at 27% 35%,#f0d4a442,transparent 47%),radial-gradient(ellipse at 75% 65%,#302a244a,transparent 63%),linear-gradient(105deg,#25372d9c,#25372d66 44%,#403b35aa),url('assets/paper-fibers.svg');
+ background-size:auto,auto,auto,1280px auto; background-position:center;
+}
+#reader-view:not(.is-immersive):has(> #chapter-panel[data-chapter-id="chapter-3"]:not([hidden])) { width:100%; padding:0 0 24px; }
+#reader-view:not(.is-immersive):has(> #chapter-panel[data-chapter-id="chapter-3"]:not([hidden]))::before { display:none; }
+/* All three existing rows share one uninterrupted material. No new controls. */
+#reader-view:not(.is-immersive):has(> #chapter-panel[data-chapter-id="chapter-3"]:not([hidden])) > .reader-toolbar {
+ margin:0; padding:14px clamp(20px,4vw,72px) 10px; background:#202e24;
+ box-shadow:inset 0 -1px 0 #ead8b329;
+}
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] > .chapter-tools {
+ margin:0; padding:4px clamp(20px,4vw,72px); background:#202e24;
+}
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] > .reader-index { margin:0; padding:0 clamp(20px,4vw,72px); background:#202e24; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] > .reader-index > summary { border-top:1px solid #ead8b322; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .chapter-book-stage {
+ display:block; position:relative; isolation:isolate; width:80%; max-width:min(1500px,calc(max(440px,calc(100svh - 210px)) * 2.3)); margin:clamp(34px,4.5svh,58px) auto 0;
+}
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .chapter-book-stage::before,
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .chapter-book-stage::after {
+ content:""; position:absolute; z-index:-1; pointer-events:none;
+ background:#f4e6c8 url('assets/paper-fibers.svg') center / 100% 100%;
+ border:1px solid #ead8b378; border-radius:4px;
+ box-shadow:0 12px 19px -11px #30291ed9;
+}
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .chapter-book-stage::before { inset:1% -2% -1.8% -1.3%; transform:rotate(-1.4deg); opacity:.84; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .chapter-book-stage::after { inset:5% -2.7% -2.8% 1%; transform:rotate(1.7deg); opacity:.7; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .reading-spread {
+ width:100%; margin:0;
+ border-radius:9px 12px 11px 9px; outline:1px solid #BCA46F;
+ box-shadow:inset 0 0 0 1px #f0d4a475,0 1px 0 #f5e8cc,0 3px 0 #bca46f,0 4px 0 #ead8b3,0 6px 0 #BCA46F,0 7px 0 #ead8b3,0 9px 0 #8c8158,0 11px 0 #25372D,0 14px 12px -8px #29231bd1,0 26px 38px -13px #29231bbd,0 44px 64px -23px #201c17a6;
+}
+/* Wide, soft tonal falloff rather than a high-contrast hairline at the spine. */
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .reading-spread::before {
+ background:linear-gradient(90deg,#25372d0d,transparent 7%,transparent 42%,#25372d06 46%,#25372d19 48.6%,#25372d38 49.8%,#e1e8db33 50.3%,#25372d15 51.6%,transparent 56%,transparent 94%,#25372d14);
+}
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] > .page-navigation {
+ margin:clamp(30px,4svh,50px) 0 0; padding:8px max(20px,10vw); background:#202e24;
+ box-shadow:inset 0 1px 0 #ead8b333;
+}
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] > .reading-progress { margin:0; padding:8px max(20px,10vw); background:#202e24; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] > .chapter-navigation { margin:0; padding:8px max(20px,10vw); background:#202e24; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] > .page-navigation :focus-visible { outline-color:#f1e5c9; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .turn-forward .leaf-front,
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .turn-backward .leaf-back { border-radius:0 12px 11px 0; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .turn-forward .leaf-back,
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .turn-backward .leaf-front { border-radius:9px 0 0 9px; }
+@media(max-width:1100px) {
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .chapter-book-stage { width:calc(100% - 64px); }
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] > .page-navigation,
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] > .reading-progress,
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] > .chapter-navigation { padding-left:32px; padding-right:32px; }
+}
+@media(max-width:700px) {
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .chapter-book-stage { width:calc(100% - 32px); margin-top:24px; }
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .chapter-book-stage::before { inset:8px -4px -6px; transform:none; }
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .chapter-book-stage::after { display:none; }
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] .reading-spread::before { background:linear-gradient(90deg,#25372d19,transparent 7%,transparent 94%,#25372d19); }
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] > .page-navigation,
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] > .reading-progress,
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-3"] > .chapter-navigation { padding-left:20px; padding-right:20px; }
+}

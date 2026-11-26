@@ -1,0 +1,143 @@
+/* Real photographs stay full-frame. Scenic width comes from composition, never crop. */
+.photo-episode-group { position:absolute; left:0; width:100%; pointer-events:auto; }
+.is-immersive #chapter-flow .photo-episode-anchor { padding-top:var(--episode-space,1500px); }
+.photo-episode { position:relative; margin:0; padding:60px max(24px,6vw) 48px; background:transparent; color:var(--scene-text); isolation:isolate; }
+.episode-heading { max-width:1100px; margin:0 auto 46px; padding-left:24px; border-left:1px solid currentColor; }
+.episode-heading h2 { font-weight:400; font-size:clamp(1.65rem,3.6vw,3.3rem); font-style:italic; line-height:1.2; margin:22px 0; text-wrap:balance; }
+.episode-photographs { display:flex; justify-content:center; align-items:center; gap:clamp(20px,6vw,100px); max-width:1200px; margin:auto; }
+.episode-photo-sheet { min-width:0; width:40%; }
+.archive-photo-open { display:block; padding:0; border:0; background:transparent; color:inherit; cursor:zoom-in; max-width:100%; margin:auto; }
+.archive-photo-open img { display:block; width:100%; height:auto; max-height:76svh; object-fit:contain; }
+.episode-photo-sheet .archive-photo-open { box-shadow:0 2px 3px #1e2e2426,0 17px 42px -18px #1e2e2440; }
+.photo-perception { min-width:0; max-width:100%; --photo-paper:#f5efdf; }
+.perception-frame { display:block; position:relative; width:100%; max-width:100%; max-height:76svh; padding:0; border:0; background:transparent; color:inherit; isolation:isolate; }
+button.perception-frame { cursor:zoom-in; }
+.perception-frame img { position:absolute; inset:0; width:100%; height:100%; max-height:none; object-fit:contain; transition:opacity var(--perception-duration,480ms) cubic-bezier(.22,.61,.36,1); }
+.perception-original { opacity:1; z-index:0; }
+.perception-artistic { opacity:0; z-index:1; }
+[data-version="artistic"] > .perception-frame .perception-original { opacity:0; }
+[data-version="artistic"] > .perception-frame .perception-artistic { opacity:1; }
+.episode-photo-sheet .perception-frame { box-shadow:0 9px 26px #1e2e2426; }
+.perception-controls { display:flex; flex-wrap:wrap; gap:0 18px; margin-top:18px; border-top:1px solid #7b806733; padding-top:3px; }
+.perception-controls button { flex:1 1 80px; min-width:0; min-height:44px; padding:9px 1px; border:0; border-bottom:1px solid transparent; color:inherit; background:transparent; font:inherit; font-size:.8rem; line-height:1.35; overflow-wrap:anywhere; text-align:center; }
+.perception-controls [aria-pressed="true"] { border-bottom-color:currentColor; text-decoration:underline; text-underline-offset:4px; }
+.perception-notice { height:3em; margin:7px 0 0; font-size:.72rem; line-height:1.4; overflow-wrap:anywhere; }
+.perception-frame:focus-visible,.perception-controls button:focus-visible { outline:2px solid currentColor; outline-offset:5px; }
+.photo-perception.has-photo-error .perception-notice { text-decoration:underline dotted; text-underline-offset:4px; }
+.is-single-interpretation .interpretation-caption { height:3em; margin:16px 0 0; font-size:.875rem; line-height:1.5; font-style:italic; }
+.is-single-interpretation .perception-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; margin-top:8px; }
+.is-single-interpretation .perception-controls button { font-size:.875rem; min-height:60px; }
+.is-single-interpretation .perception-notice { font-size:.875rem; }
+.gallery-image-host .photo-perception { width:min(100%,calc(58svh * var(--photo-ratio, .75))); margin:auto; }
+.gallery-image-host .perception-frame { max-height:58svh; }
+.gallery-dialog .perception-frame img { max-height:none; height:100%; }
+.archive-caption { font-size:.85rem; line-height:1.5; }
+.episode-photo-description { font-size:.8rem; line-height:1.5; margin:14px 0 0; }
+.episode-footer { max-width:1100px; margin:35px auto 0; border-top:1px solid #5365544a; padding-top:16px; }
+.episode-footer p { font-size:.8rem; opacity:.8; margin:0 0 10px; }
+.episode-route { display:flex; flex-wrap:wrap; gap:0 22px; }
+.episode-route button { min-height:44px; border:0; background:transparent; color:inherit; padding:8px 0; }
+.episode-route [aria-current] { text-decoration:underline; text-underline-offset:6px; }
+.episode-field { background:transparent; }
+.episode-field .sheet-2 { width:28%; margin-top:80px; }
+.episode-trail { background:transparent; }
+.episode-trail .episode-photographs { justify-content:flex-end; padding-right:8vw; }
+.episode-trail .episode-photo-sheet { width:44%; }
+.episode-trail .episode-heading { border-left:1px solid #c7d4b77a; padding-left:25px; }
+.episode-portrait { background:transparent; }
+.episode-portrait .sheet-1 { width:37%; transform:rotate(-.65deg); }
+.episode-portrait .sheet-2 { width:32%; margin-top:110px; transform:rotate(.7deg); }
+.episode-dam { background:transparent; }
+.episode-dam .episode-photographs { justify-content:flex-start; padding-left:10vw; }
+.episode-dam .episode-photo-sheet { width:48%; }
+.episode-water { background:transparent; padding-top:90px; }
+.episode-water .sheet-2 { width:32%; margin-top:110px; }
+.episode-sky { background:transparent; padding-top:100px; }
+.episode-sky .episode-heading { text-align:center; max-width:750px; margin-bottom:65px; }
+.episode-sky .sheet-1 { width:40%; }
+.episode-sky .sheet-2 { width:27%; margin-top:130px; }
+.archive-album { display:flex; flex-wrap:wrap; gap:35px 8%; align-items:start; }
+.archive-album > h3,.album-event { width:100%; }
+.album-event h4 { font-size:1.75rem; font-weight:400; margin:8px 0; }
+.album-event p { font-size:.85rem; line-height:1.6; }
+.archive-documents .archive-item { padding:24px; border-top:1px solid #8b846b55; background:#f7efde url('assets/paper-fibers.svg'); box-shadow:3px 4px 0 #d6cbb3; }
+.archive-album .archive-item { width:62%; margin:0; min-width:0; }
+.archive-album .archive-item:nth-of-type(3n+2) { width:45%; margin-left:auto; }
+.archive-album .archive-item:nth-of-type(3n) { width:43%; margin-top:65px; }
+.archive-album .archive-photo-open img { max-height:65svh; width:100%; object-fit:contain; }
+.gallery-open { overflow:hidden; }
+.gallery-dialog { width:min(1100px,94vw); max-width:94vw; max-height:94svh; padding:20px 28px; border:1px solid #79857a; background:#192420; color:#ececdd; overflow:auto; }
+.gallery-dialog::backdrop { background:#0d1613ed; }
+.gallery-header,.gallery-dialog nav { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.gallery-header { position:sticky; top:0; z-index:2; background:#192420; }
+.gallery-dialog nav { position:sticky; bottom:0; background:#192420; }
+.gallery-dialog button { min-width:44px; min-height:44px; color:inherit; background:transparent; border:0; padding:10px 5px; }
+.gallery-dialog button:disabled { opacity:.4; }
+.gallery-dialog figure { margin:10px 0; }
+.gallery-dialog img { display:block; width:100%; height:auto; max-height:65svh; object-fit:contain; }
+.gallery-caption { font-size:1rem; line-height:1.5; margin:16px 0 8px; }
+.gallery-dialog :focus-visible,.archive-photo-open:focus-visible { outline:2px solid #9fae72; outline-offset:5px; }
+/* Small contact shadow, translucent adhesive at the edge, no invented detail. */
+.memory-photo { filter:none; }
+.memory-photo img { filter:drop-shadow(0 .6px .6px #44382750) drop-shadow(.6px 1.5px 2px #44382720); }
+.memory-photo::before,.memory-photo::after { box-shadow:0 1px 2px #55482f1a; border:1px solid #e7dfbb60; }
+.memory-photo::before { top:1px; }
+.memory-photo::after { bottom:1px; }
+/* Interior rhythm belongs to each chapter; these marks contain no invented text. */
+[data-scene="memory-folder"] .memory-text { background-image:radial-gradient(ellipse at 0 30%,#ba99591a,transparent 60%),url('assets/paper-fibers.svg'); }
+[data-scene="memory-folder"] #chapter-flow hr { width:22%; margin:3em auto; opacity:.45; }
+[data-scene="growing-circle"] #chapter-flow h2 { border-bottom:1px solid #78834f40; padding-bottom:24px; }
+[data-scene="growing-circle"] #chapter-flow h3::before { content:""; display:inline-block; width:22px; height:1px; background:var(--scene-accent); vertical-align:middle; margin-right:14px; opacity:.55; }
+[data-scene="summer-horizon"] .memory-text { background-image:linear-gradient(180deg,#e0c87806,transparent 70%); }
+[data-scene="summer-horizon"] #chapter-flow h2 { letter-spacing:-.025em; border-top:1px solid #d5c78325; }
+[data-scene="ink-changes"] #chapter-flow h2 { border-left:3px solid #9ca7ad50; padding-left:24px; margin-left:-27px; }
+[data-scene="ink-changes"] #chapter-flow h3 { font-style:italic; }
+[data-scene="fractured-memory"] #chapter-flow h2 { box-shadow:8px 8px 0 #181d2420; border-top:1px solid #b3a7ac35; }
+[data-scene="fractured-memory"] #chapter-flow h3 { padding-left:18px; border-left:1px solid #c8a2ad65; }
+@media(prefers-reduced-motion:no-preference) {
+ .photo-episode-group.is-in-view [data-motion="settle"] .episode-heading { animation:archive-light 480ms ease-out; }
+ @keyframes archive-light { from { transform:translateY(4px); } to { transform:none; } }
+}
+@media(max-width:700px) {
+ .photo-episode { padding:40px 20px 30px; }
+ .episode-photographs { gap:24px; align-items:flex-start; }
+ .episode-photo-sheet,.episode-trail .episode-photo-sheet,.episode-dam .episode-photo-sheet { width:80%; }
+ .episode-field .sheet-2,.episode-portrait .sheet-2,.episode-water .sheet-2,.episode-sky .sheet-2 { width:35%; margin-top:65px; }
+ .episode-field .sheet-1,.episode-portrait .sheet-1,.episode-water .sheet-1,.episode-sky .sheet-1 { width:58%; }
+ .episode-trail .episode-photographs,.episode-dam .episode-photographs { padding:0; justify-content:center; }
+ .episode-route { column-gap:18px; font-size:.85rem; }
+ .gallery-dialog { padding:12px 16px; }
+ .archive-album .archive-item { width:85%; }
+ .archive-album .archive-item:nth-of-type(3n+2) { width:75%; }
+ .archive-album .archive-item:nth-of-type(3n) { width:85%; margin-top:0; }
+}
+@media(prefers-reduced-motion:reduce) { .photo-episode,.photo-episode *,.photo-perception * { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+
+/* Chapter VI photographic leaves: full frames held by narrow paper edges. */
+.episode-photo-sheet .perception-frame { outline:1px solid #7d806442; outline-offset:7px; background:var(--photo-paper); }
+.episode-photo-sheet { padding:11px 11px 0; background:linear-gradient(130deg,#faf4e7b3,#d9d4bc66),url('assets/paper-fibers.svg'); color:#344037; box-shadow:1px 3px 0 #a1a08b24,0 20px 45px -26px #1e2b3055; }
+.episode-heading h2 { max-width:24ch; }
+.episode-footer { border-color:color-mix(in srgb,var(--scene-accent) 25%,transparent); }
+.episode-route { justify-content:center; font-size:.85rem; font-style:italic; gap:0 20px; }
+.episode-route button { opacity:.84; }
+.episode-details .sheet-1 { width:32%; margin-top:0; transform:rotate(-.5deg); }
+.episode-details .sheet-2 { width:37%; margin-top:90px; transform:rotate(.4deg); }
+.episode-details .episode-photographs { gap:9vw; }
+@media(max-width:700px) {
+ .episode-photographs { display:grid; grid-template-columns:minmax(0,1fr); gap:38px; }
+ .photo-episode { padding:42px 20px 30px; }
+ .episode-heading { padding-left:16px; margin-bottom:32px; }
+ .episode-photo-sheet,.episode-trail .episode-photo-sheet,.episode-dam .episode-photo-sheet,
+ .episode-field .sheet-1,.episode-portrait .sheet-1,.episode-water .sheet-1,.episode-sky .sheet-1,
+ .episode-details .sheet-1 { width:min(100%,440px); margin:0 auto; }
+ .episode-field .sheet-2,.episode-portrait .sheet-2,.episode-water .sheet-2,.episode-sky .sheet-2,
+ .episode-details .sheet-2 { width:min(88%,390px); margin:0 0 0 auto; }
+ .episode-trail .episode-photographs,.episode-dam .episode-photographs { padding:0; }
+ .episode-details .episode-photographs { gap:38px; }
+ .perception-controls { gap:0 12px; }
+ .perception-controls button { flex-basis:90px; }
+ .episode-route { gap:0 16px; }
+}
+
+.episode-route { justify-content:space-between; }
+.episode-route .route-next { margin-left:auto; }

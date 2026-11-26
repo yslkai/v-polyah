@@ -1,0 +1,43 @@
+/* Summer 2023 only: the existing horizon and evening-light action remain. */
+#chapter-panel[data-chapter-id="chapter-3"] {--paper:#f4e6c8;--ink:#25372D;--muted:#596047;--accent:#65734e;--page-edge:#BCA46F;--page-patina:#bca46f18;}
+body:has(#reader-view:not([hidden]) > #chapter-panel[data-chapter-id="chapter-3"]:not([hidden])) .book-app::before {content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 75% 24%,#bca46f40,transparent 55%),linear-gradient(125deg,#25372D,#18271f);}
+#reader-view:has(> #chapter-panel[data-chapter-id="chapter-3"]:not([hidden])) > .reader-toolbar,
+#chapter-panel[data-chapter-id="chapter-3"] > .chapter-tools {background:#202e24;color:#f5e7c9;margin-bottom:0;border-bottom:1px solid #bca46f33;}
+#reader-view:has(> #chapter-panel[data-chapter-id="chapter-3"]:not([hidden])) > .reader-toolbar .toolbar-note {color:#ead8b3;}
+#chapter-panel[data-chapter-id="chapter-3"] .memory-stage {background:#25372D url('assets/paper-fibers.svg');color:#f5e7c9;}
+#chapter-panel[data-chapter-id="chapter-3"] .memory-stage::before {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 85% 120px,#bca46f26,transparent 650px),linear-gradient(90deg,#0d21144a,transparent 28%,transparent 76%,#0d211438);}
+#chapter-panel[data-chapter-id="chapter-3"] .memory-hero {min-height:640px;padding:150px clamp(24px,8vw,130px) 75px;align-content:center;}
+#chapter-panel[data-chapter-id="chapter-3"] .memory-title {position:relative;max-width:820px;z-index:2;}
+#chapter-panel[data-chapter-id="chapter-3"] .memory-title h1 {font-size:clamp(3.4rem,7.3vw,7.4rem);max-width:12ch;line-height:1.04;font-weight:400;font-style:italic;color:#f6e6bb;text-shadow:0 2px 16px #13271c88;}
+#chapter-panel[data-chapter-id="chapter-3"] .memory-period {color:#F0D4A4;letter-spacing:.16em;}
+#chapter-panel[data-chapter-id="chapter-3"] .hero-motif {inset:0 -4%;color:#BCA46F;opacity:.55;background:radial-gradient(ellipse at 76% 48%,#f0d4a426,transparent 40%);}
+#chapter-panel[data-chapter-id="chapter-3"] .art-sun {fill:#F0D4A4;opacity:.65;}
+#chapter-panel[data-chapter-id="chapter-3"] .art-far {fill:#778B72;opacity:.2;}
+#chapter-panel[data-chapter-id="chapter-3"] .art-grasses {stroke:#BCA46F;stroke-width:1.5;opacity:.7;}
+#chapter-panel[data-chapter-id="chapter-3"] .memory-hero.is-detailed .hero-motif {opacity:.85;}
+#chapter-panel[data-chapter-id="chapter-3"] .scene-detail {color:#BCA46F;border-color:#BCA46F;background:transparent;min-height:44px;text-underline-offset:5px;}
+#chapter-panel[data-chapter-id="chapter-3"] .scene-detail[aria-pressed="true"] {color:#F0D4A4;border-bottom-color:#F0D4A4;text-decoration:underline;}
+#chapter-panel[data-chapter-id="chapter-3"] .memory-text {width:min(69ch,calc(100% - 64px));margin:0 auto;padding:20px 0 100px;color:#f5e7c9;}
+#chapter-panel[data-chapter-id="chapter-3"] .memory-text #chapter-flow {color:#f5e7c9;}
+#chapter-panel[data-chapter-id="chapter-3"] .memory-text #chapter-flow h2 {color:#F0D4A4;margin-top:50px;}
+#chapter-panel[data-chapter-id="chapter-3"] .memory-text #chapter-flow h2:not(.photo-episode-anchor) {padding-top:45px;}
+#chapter-panel[data-chapter-id="chapter-3"] .memory-text #chapter-flow .photo-episode-anchor {padding-top:var(--episode-space,1500px);}
+#chapter-panel[data-chapter-id="chapter-3"] .memory-text #chapter-flow h2::before {width:100%;margin-left:0;background:#BCA46F;opacity:.45;}
+#chapter-panel[data-chapter-id="chapter-3"] .memory-text #chapter-flow h3 {color:#ead8b3;}
+#chapter-panel[data-chapter-id="chapter-3"] .memory-text .opening-paragraph::first-letter {color:#BCA46F;}
+#chapter-panel[data-chapter-id="chapter-3"] .photo-episode {background:transparent;color:#f5e7c9;}
+#chapter-panel[data-chapter-id="chapter-3"] .episode-photo-sheet {background:#e8dcc1;padding:9px;box-shadow:0 3px 5px #0b170f66,0 18px 36px #0b170f66;transform:rotate(-.6deg);}
+#chapter-panel[data-chapter-id="chapter-3"] .episode-photo-description {color:#25372D;}
+#chapter-panel[data-chapter-id="chapter-3"] .episode-heading {color:#F0D4A4;}
+#chapter-panel[data-chapter-id="chapter-3"] .episode-summer-print {padding:28px 22px;}
+#chapter-panel[data-chapter-id="chapter-3"] .episode-summer-print .episode-photo-sheet {width:min(100%,560px);transform:rotate(-.6deg);}
+#chapter-panel[data-chapter-id="chapter-3"] .episode-summer-print .episode-photo-description {font-size:.85rem;line-height:1.45;text-align:center;margin:9px 0 2px;}
+#chapter-panel[data-chapter-id="chapter-3"] .book-illustration {background:#eee2c5;}
+#chapter-panel[data-chapter-id="chapter-3"] .book-illustration figcaption {color:#45513a;}
+@media(max-width:700px){
+ #chapter-panel[data-chapter-id="chapter-3"] .memory-hero {min-height:610px;padding:150px 24px 65px;}
+ #chapter-panel[data-chapter-id="chapter-3"] .memory-title h1 {font-size:clamp(3rem,12vw,5rem);}
+ #chapter-panel[data-chapter-id="chapter-3"] .memory-text {width:calc(100% - 44px);}
+ #chapter-panel[data-chapter-id="chapter-3"] .hero-motif {inset:15% -35% 0 -25%;}
+}
+@media(prefers-reduced-motion:reduce){#chapter-panel[data-chapter-id="chapter-3"] .hero-motif {animation:none;transition:none;}}

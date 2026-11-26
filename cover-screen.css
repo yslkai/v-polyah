@@ -1,0 +1,47 @@
+/* Closed cover and temporary opening only. Approved preface CSS is untouched. */
+#cover-view {
+ position:relative; isolation:isolate; color:#e9e9e7; padding:42px 24px 76px;
+ background:#0c1116 url('assets/artistic/cover-screen/graphite-ground-v1.jpg') center / cover no-repeat;
+}
+#cover-view .cover-stage { position:relative; z-index:2; gap:24px; }
+#cover-view .cover-book {
+ width:min(560px,46.5svh,calc(100vw - 88px)); transform:none; border-radius:6px 9px 9px 5px;
+ background:#172027; outline:1px solid #d1cfbb35;
+ box-shadow:2px 1px 0 #c3c5ba,4px 3px 0 #68757b,6px 4px 0 #c2c3b5,8px 6px 0 #39464b,10px 8px 0 #101a20,0 4px 5px #03090bbf,14px 26px 32px -8px #010406d9,0 48px 72px -17px #000d;
+}
+#cover-view .cover-book::after { z-index:3; background:linear-gradient(90deg,#050c1775,transparent 1.4%,#e4eef92b 2%,transparent 3.4%,transparent 98.8%,#0003); border-radius:inherit; }
+#cover-view .cover-image { width:100%; height:auto; object-fit:contain; border-radius:inherit; }
+#cover-view .cover-opal { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; border-radius:inherit; opacity:.2; }
+#cover-view .cover-light-window { position:absolute; z-index:0; inset:0; overflow:hidden; pointer-events:none; }
+#cover-view .cover-silver-light { position:absolute; z-index:0; inset:-3% -2% 0 -4%; pointer-events:none; background:url('assets/artistic/cover-screen/silver-light-v1.png') left top / 100% 100% no-repeat; opacity:.42; transform:none; }
+#cover-view .open-button { width:min(280px,100%); min-height:54px; margin-top:12px; padding:11px 24px; border:1px solid #bfcbd3c9; border-radius:11px; font-size:1.3rem; letter-spacing:.02em; color:#e9e9e7; background:#0c141b78; box-shadow:inset 0 1px 0 #dce8f521,0 0 12px #b0c6d21c,0 3px 8px #0006; }
+#cover-view .open-button:hover { border-color:#e3edf3; box-shadow:inset 0 1px 0 #e2edf93b,0 0 18px #b0c6d22b,0 3px 8px #0006; }
+#cover-view .resume-button { min-height:44px; margin:0; padding:8px 0; color:#bfcbd3; border-bottom:1px solid #aabcc14a; font-size:1.05rem; background:none; }
+#cover-view .resume-button:hover { color:#e9e9e7; text-decoration:none; border-color:#cddae0; }
+#cover-view .cover-status { max-width:34ch; margin:0; color:#e0ded1; text-align:center; font-size:.9375rem; line-height:1.5; }
+#cover-view .cover-status:empty { display:none; }
+#cover-view :focus-visible { outline:2px solid #dfeaf2; outline-offset:8px; }
+#cover-view[data-opening="true"] .cover-stage { opacity:0; pointer-events:none; }
+#cover-view[data-loading="true"] .open-button { cursor:progress; }
+/* Temporary preface replica stays inside #preface-panel so all approved local
+   typography/material rules apply. IDs and interactions are removed from it. */
+.cover-opening-overlay { position:fixed; inset:0; z-index:50; pointer-events:none; perspective:1600px; perspective-origin:50% 46%; }
+.cover-opening-assembly { position:absolute; transform-origin:50% 0; transform-style:preserve-3d; }
+#preface-panel .cover-opening-replica { position:absolute; inset:0; width:100%; margin:0; }
+.cover-opening-board { position:absolute; top:0; left:50%; height:100%; transform-origin:0 50%; transform-style:preserve-3d; z-index:6; }
+.cover-opening-front,.cover-opening-front-opal,.cover-opening-back { position:absolute; top:0; left:0; height:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:6px 8px 8px 5px; }
+.cover-opening-front-opal { pointer-events:none; transform:translateZ(.1px); }
+.cover-opening-front { display:block; object-fit:fill; box-shadow:5px 4px 0 #c9c8b2,8px 7px 0 #465456,12px 21px 25px -8px #07101299; }
+.cover-opening-back { width:100%; background:#e8d8bb url('assets/artistic/preface/preface-left-mobile-v1.jpg') center / 100% 100%; transform:rotateY(180deg); box-shadow:inset -8px 0 14px -10px #59462c8f,0 14px 30px -18px #13211688; }
+#reader-view[data-cover-opening="true"] > .reader-toolbar { opacity:0; }
+#reader-view[data-cover-opening="true"]::before { opacity:0; }
+#reader-view[data-cover-opening="true"] > #preface-panel > .section-navigation { opacity:0; }
+@media(max-width:700px) {
+ #cover-view { padding:32px 24px 76px; }
+ #cover-view .cover-stage { gap:20px; }
+ #cover-view .cover-book { width:min(400px,46.5svh,calc(100vw - 88px)); }
+ #cover-view .open-button { width:min(260px,calc(100vw - 64px)); font-size:1.125rem; margin-top:10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ #cover-view *,#cover-view *::after { transition:none!important; }
+}

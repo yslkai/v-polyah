@@ -1,0 +1,99 @@
+/* The approved preface only. No chapter, cover or contents selector is restyled. */
+#reader-view:has(> #preface-panel:not([hidden])) {
+ width:min(1680px,100%); padding:26px clamp(18px,2.7vw,48px) 24px;
+}
+body:has(#reader-view:not([hidden]) > #preface-panel:not([hidden])) .book-app::before {
+ content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+ background-color:#1a3026;
+ background-image:radial-gradient(ellipse at 48% 38%,#40533c44,transparent 66%),radial-gradient(ellipse at 50% 58%,transparent 34%,#071c16a6 100%),url('assets/paper-fibers.svg');
+}
+#reader-view:has(> #preface-panel:not([hidden])) > .reader-toolbar { position:relative; z-index:4; margin-bottom:20px; color:#e2ddc8; }
+#reader-view:has(> #preface-panel:not([hidden])) > .reader-toolbar .toolbar-note { color:#c1c5ad; }
+#preface-panel { --preface-ink:#303b2b; --preface-height:clamp(600px,calc(100svh - 190px),880px); --preface-inset:clamp(60px,6.4vw,108px); }
+#preface-panel .preface-spread {
+ min-height:var(--preface-height); color:var(--preface-ink); background:none;
+ border-radius:1.3% 1.1% 1.2% 1.5% / 2.4% 2% 1.8% 2.1%; outline:0;
+ box-shadow:0 2px 0 #c2a77d,0 4px 0 #e1caa5,0 6px 0 #a38f6b,0 9px 0 #c7b28b,0 11px 0 #5e6043,0 14px 9px -4px #06100f99,0 35px 48px -14px #020e0bc4,0 68px 90px -32px #07120ed1;
+}
+#preface-panel .preface-spread::before {
+ content:""; position:absolute; z-index:-1; inset:3px -4px -8px; pointer-events:none; border-radius:inherit;
+ border:1px solid #9b8866; background:#c8b38d;
+ box-shadow:inset 0 0 0 2px #e3cfac,inset 0 -3px 0 3px #aa926d;
+}
+#preface-panel .preface-paper {
+ position:absolute; inset:0; z-index:0; pointer-events:none; border-radius:inherit;
+ background:#eddcc0 url('assets/artistic/preface/preface-spread-v1.jpg') center / 100% 100% no-repeat;
+ clip-path:polygon(0 0,24% .2%,47% .1%,50% .9%,53% .1%,76% .2%,100% 0,100% 100%,76% 99.8%,53% 99.6%,50% 100%,47% 99.6%,24% 99.9%,0 100%);
+ box-shadow:inset 0 0 0 1px #fff2dc99,inset 0 0 0 4px #ddc5a245,inset 0 0 20px #8e6e3c36,inset 0 0 50px #b8915330;
+}
+#preface-panel .preface-paper::after { content:""; position:absolute; inset:5px; border:1px solid #f9ecd164; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 1px #806c461c; }
+#preface-panel .preface-spread::after {
+ content:""; position:absolute; z-index:3; inset:0 auto 0 46%; width:8%; pointer-events:none;
+ background:linear-gradient(90deg,transparent,#72572d08 17%,#66513120 34%,#513b2059 47%,#442f2273 50%,#68503238 54%,#f5e0b919 71%,transparent);
+ border-radius:0 0 45% 42% / 0 0 2% 2%;
+}
+#preface-panel .page { z-index:1; min-height:var(--preface-height); background:transparent; border:0; }
+#preface-panel .page::after { opacity:1; pointer-events:none; }
+#preface-panel .page-left { display:block; padding:var(--preface-inset) clamp(42px,5.2vw,90px) var(--preface-inset) var(--preface-inset); }
+#preface-panel .page-left::after { background:linear-gradient(90deg,#8f68320b,transparent 12%,#fff3d30c 65%,#76542b0a); border-radius:inherit; }
+#preface-panel .page-right { display:flex; padding:0; align-items:center; justify-content:center; }
+#preface-panel .page-right::after { background:linear-gradient(90deg,#5943260b,transparent 12%,transparent 90%,#8865340c); border-radius:inherit; }
+#preface-panel .preface { display:flex; flex-direction:column; max-width:none; min-height:calc(var(--preface-height) - var(--preface-inset) * 2); padding:0; }
+#preface-panel .section-mark { width:46px; margin:0 0 30px; background:#766846; }
+#preface-panel h1 { margin:0 0 42px; color:#35402c; font-size:clamp(2.4rem,3.55vw,3.75rem); font-weight:400; font-variant-caps:normal; letter-spacing:-.035em; line-height:1.12; }
+#preface-panel .preface-body { max-width:52ch; color:var(--preface-ink); font-size:clamp(1.125rem,1.35vw,1.3rem); line-height:1.65; overflow-wrap:break-word; margin:0 0 40px; }
+#preface-panel .preface-body p { margin:0 0 1.15em; }
+#preface-panel .preface-continuation { margin-top:clamp(28px,5vw,66px); scroll-margin-top:24px; }
+#preface-panel .preface-continuation .preface-paper {
+ background-image:linear-gradient(90deg,#f6e7c822,#f7e8cb66),url('assets/artistic/preface/preface-left-mobile-v1.jpg');
+}
+#preface-panel .preface-continuation .page-right {
+ display:block; padding:var(--preface-inset) var(--preface-inset) var(--preface-inset) clamp(42px,5.2vw,90px);
+}
+#preface-panel .preface-body .preface-date { margin-top:1.6em; }
+/* Explicit opt-in when an actual preface replaces the short placeholder. */
+#preface-panel .preface-body.has-drop-cap > p:first-child::first-letter { float:left; padding:.07em .12em 0 0; color:#755630; font-size:3em; line-height:.92; }
+#preface-panel .paper-link { align-self:flex-start; margin-top:auto; padding:12px 0 8px; min-height:44px; color:#39442f; border-color:#606347; font-size:clamp(1.0625rem,1.5vw,1.375rem); letter-spacing:0; line-height:1.4; }
+#preface-panel .preface-archive { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(36px,5.2vw,76px); width:100%; min-width:0; margin:0; padding:64px 0; }
+#preface-panel .memory-photo { width:45.5%; max-width:none; margin:0; padding:0; transform:none; background:none; border:0; box-shadow:none; }
+#preface-panel .memory-photo::before,#preface-panel .memory-photo::after { content:none; }
+#preface-panel .memory-photo img { width:100%; height:auto; max-width:none; object-fit:contain; filter:drop-shadow(.5px 1px .7px #4939226b) drop-shadow(4px 10px 7px #4c361c4a); }
+#preface-panel .preface-period { margin:0; color:#5b442c; font-size:clamp(.9375rem,1.15vw,1.125rem); letter-spacing:.2em; text-align:center; line-height:1.5; }
+#preface-panel .preface-period::after { content:""; display:block; width:46px; height:1px; background:#9d815b; margin:24px auto 0; }
+#preface-panel .section-navigation { margin-top:24px; color:#d8d8c1; }
+#preface-panel :focus-visible { outline:2px solid #425237; outline-offset:7px; }
+#preface-panel .section-navigation :focus-visible { outline-color:#e7dfc6; }
+@media(max-width:900px) {
+ #preface-panel { --preface-inset:44px; --preface-height:580px; }
+ #preface-panel h1 { font-size:clamp(2rem,4.4vw,2.8rem); }
+ #preface-panel .page-left { padding-right:34px; }
+}
+@media(max-width:700px) {
+ #reader-view:has(> #preface-panel:not([hidden])) { padding:16px 16px 24px; }
+ #reader-view:has(> #preface-panel:not([hidden])) > .reader-toolbar { gap:6px 20px; margin-bottom:16px; }
+ #preface-panel { --preface-inset:34px; --preface-height:440px; }
+ #preface-panel .preface-spread { grid-template-columns:minmax(0,1fr); border-radius:12px 10px 9px 12px; }
+ #preface-panel .preface-paper { background-image:url('assets/artistic/preface/preface-left-mobile-v1.jpg'); background-size:100% 100%; clip-path:none; }
+ #preface-panel .preface-spread::after { display:none; }
+ #preface-panel .page-left { border-radius:12px 10px 0 0; padding:var(--preface-inset); }
+ #preface-panel h1 { font-size:clamp(2rem,7.8vw,3rem); margin-bottom:32px; }
+ #preface-panel .section-mark { margin-bottom:26px; }
+ #preface-panel .preface { max-width:none; }
+ #preface-panel .preface-body { font-size:1.125rem; line-height:1.75; }
+ #preface-panel .page-right { min-height:460px; border-radius:0 0 9px 12px; border-top:1px solid #a48b5b55; background:#e8d7b8 url('assets/artistic/preface/preface-right-mobile-v1.jpg') center / 100% 100% no-repeat; box-shadow:inset 0 12px 18px -18px #564222, inset 0 -5px 10px -8px #654726; }
+ #preface-panel .preface-continuation .page { min-height:0; padding:var(--preface-inset); }
+ #preface-panel .preface-continuation .page-right { background:transparent; }
+ #preface-panel .preface-continuation .preface { min-height:0; }
+ #preface-panel .preface-archive { padding:66px 0; gap:46px; }
+ #preface-panel .memory-photo { width:45.5%; }
+ #preface-panel .preface-period { font-size:1rem; }
+ #preface-panel .section-navigation { margin-top:26px; }
+}
+@media(max-width:360px) {
+ #reader-view:has(> #preface-panel:not([hidden])) { padding-inline:12px; }
+ #preface-panel { --preface-inset:28px; }
+ #preface-panel .page-right { min-height:410px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ #preface-panel *,#preface-panel *::before,#preface-panel *::after { transition:none!important; animation:none!important; }
+}

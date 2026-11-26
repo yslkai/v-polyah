@@ -1,0 +1,3 @@
+window.ObserverSceneSettings = {
+  "enabled": false
+};

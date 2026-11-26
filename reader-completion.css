@@ -1,0 +1,11 @@
+/* Illustration only: source paragraphs and the shared leaf mechanism stay intact. */
+.chapter-flow .book-illustration {width:min(100%,280px);margin:16px auto;padding:8px;background:#e4e8dd;box-shadow:0 3px 7px #293b3130;break-inside:avoid;page-break-inside:avoid;}
+/* The figure sets the button width before the image has an intrinsic size. */
+.chapter-flow .book-illustration > .archive-photo-open {width:100%;}
+.chapter-flow .book-illustration img {display:block;width:100%;height:auto;max-height:none;aspect-ratio:4 / 3;object-fit:contain;}
+.chapter-flow .book-illustration figcaption {font-size:13px;line-height:18px;text-align:center;margin-top:6px;text-indent:0;color:#455D50;}
+.chapter-flow .book-illustrated-block + p {text-indent:1.3em;}
+.archive-chapter {border-bottom:1px solid #819a8a66;padding:12px 0;}
+.archive-chapter > summary {cursor:pointer;min-height:44px;line-height:1.5;padding:8px 0;font-size:1.05rem;}
+/* Keep CSS column width stable when a modal removes the document scrollbar. */
+html:has(#reader-view:not(.is-immersive):not([hidden]) > #chapter-panel:not([hidden])) {scrollbar-gutter:stable;}

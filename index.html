@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'none'; img-src 'self' data: blob:; connect-src 'self'; font-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#252b27">
+    <meta name="description" content="Интерактивная автобиографическая книга. Обложка, воспоминания и начало истории.">
+    <title>В ПОЛЯХ — книга</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="book-details.css">
+    <link rel="stylesheet" href="memory-spaces.css">
+    <link rel="stylesheet" href="photo-day.css">
+    <link rel="stylesheet" href="nature-render.css">
+    <link rel="stylesheet" href="authored-spreads.css">
+    <link rel="stylesheet" href="observer-spread.css">
+    <link rel="stylesheet" href="perception-pages.css">
+    <link rel="stylesheet" href="preface.css">
+    <link rel="stylesheet" href="cover-screen.css">
+    <link rel="stylesheet" href="contents.css">
+    <link rel="stylesheet" href="chapter-one.css">
+    <link rel="stylesheet" href="page-turn.css">
+    <link rel="stylesheet" href="chapter-one-book.css">
+    <link rel="stylesheet" href="chapter-two.css">
+    <link rel="stylesheet" href="chapter-two-book.css">
+    <link rel="stylesheet" href="reader-completion.css">
+    <link rel="stylesheet" href="living-archive.css">
+    <link rel="stylesheet" href="chapter-three.css">
+    <link rel="stylesheet" href="chapter-three-book.css">
+    <link rel="stylesheet" href="chapter-four.css">
+    <link rel="stylesheet" href="chapter-four-book.css">
+    <link rel="stylesheet" href="chapter-five.css">
+    <link rel="stylesheet" href="chapter-five-book.css">
+    <link rel="stylesheet" href="chapter-six.css">
+    <link rel="stylesheet" href="chapter-six-local.css">
+    <script src="vendor/marked.umd.js" defer></script>
+    <script src="vendor/purify.min.js" defer></script>
+    <script src="scripts/content.js" defer></script>
+    <script src="scripts/book-settings.js" defer></script>
+    <script src="scripts/library.js" defer></script>
+    <script src="scripts/chapter-navigation.js" defer></script>
+    <script src="scripts/pagination.js" defer></script>
+    <script src="scripts/atmosphere.js" defer></script>
+    <script src="scripts/page-turn.js" defer></script>
+    <script src="scripts/scene-settings.js" defer></script>
+    <script src="scripts/memory-art.js" defer></script>
+    <script src="scripts/archive-manifest.js" defer></script>
+    <script src="scripts/photo-viewer.js" defer></script>
+    <script src="scripts/photo-perception.js" defer></script>
+    <script src="scripts/perception-art.js" defer></script>
+    <script src="scripts/perception-assets.js" defer></script>
+    <script src="scripts/nature-settings.js" defer></script>
+    <script src="scripts/dam-settings.js" defer></script>
+    <script src="scripts/observer-settings.js" defer></script>
+    <script src="scripts/day-perception-settings.js" defer></script>
+    <script src="scripts/artistic-scenes.js" defer></script>
+    <script src="scripts/nature-scene.js" defer></script>
+    <script src="scripts/observer-scene.js" defer></script>
+    <script src="scripts/chapter-six.js" defer></script>
+    <script src="scripts/episode-paper.js" defer></script>
+    <script src="scripts/day-scenes.js" defer></script>
+    <script src="scripts/authored-spreads.js" defer></script>
+    <script src="scripts/memory-reader.js" defer></script>
+    <script src="scripts/archive-data.js" defer></script>
+    <script src="scripts/living-archive.js" defer></script>
+    <script src="scripts/reader-drawer.js" defer></script>
+    <script src="scripts/cover-screen.js" defer></script>
+    <script src="scripts/app.js" defer></script>
+  </head>
+  <body>
+    <div class="atmosphere" id="atmosphere" aria-hidden="true"><div class="atmosphere-layer"></div><div class="atmosphere-layer"></div></div>
+    <main class="book-app">
+      <section class="cover-view" id="cover-view" aria-label="Обложка книги">
+        <div class="cover-light-window" aria-hidden="true"><div class="cover-silver-light"></div></div>
+        <div class="cover-stage">
+          <button class="cover-book" id="cover-open" type="button" aria-label="Открыть книгу">
+            <img class="cover-image" src="cover.png.png" width="1086" height="1448" alt="Оригинальная обложка книги" fetchpriority="high">
+            <img class="cover-opal" src="assets/artistic/cover-screen/cover-opal-v1.png" alt="" aria-hidden="true" width="1086" height="1448" decoding="async">
+          </button>
+          <button class="open-button" id="open-book" type="button">Открыть книгу</button>
+          <button class="resume-button" id="resume-reading" type="button" hidden>Продолжить чтение</button>
+          <p class="cover-status" id="cover-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="reader-view" id="reader-view" aria-label="Открытая книга" hidden>
+        <nav class="reader-toolbar" aria-label="Управление книгой">
+          <button class="text-button" id="close-book" type="button">Закрыть книгу</button>
+          <button class="text-button" id="show-contents" type="button">Содержание</button>
+          <button class="text-button" id="open-archive" type="button">Живой архив</button>
+          <span class="toolbar-note" id="reading-context">Начало истории</span>
+        </nav>
+        <section id="preface-panel" aria-labelledby="preface-heading">
+        <div class="book-spread preface-spread">
+          <div class="preface-paper" aria-hidden="true"></div>
+          <article class="page page-left" aria-labelledby="preface-heading">
+            <div class="preface" id="preface-content">
+              <span class="section-mark" aria-hidden="true"></span>
+              <h1 id="preface-heading" tabindex="-1">Предисловие</h1>
+              <div class="preface-body has-drop-cap" id="preface-body"></div>
+              <button class="paper-link" id="continue-preface" type="button" aria-controls="preface-continuation">Продолжить предисловие</button>
+            </div>
+          </article>
+          <div class="page page-right">
+            <figure class="preface-archive">
+            <button class="memory-photo" id="open-photo" type="button" aria-label="Рассмотреть фотографию" aria-haspopup="dialog" aria-controls="photo-dialog">
+              <img src="assets/first-stamp-refined.png" alt="Архивный фрагмент" id="memory-image" width="458" height="423" decoding="async">
+            </button>
+              <figcaption class="preface-period" aria-label="Период книги: 2018–2026">2018–2026</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="book-spread preface-spread preface-continuation" id="preface-continuation" tabindex="-1" role="group" aria-label="Продолжение предисловия">
+          <div class="preface-paper" aria-hidden="true"></div>
+          <div class="page page-left">
+            <div class="preface"><div class="preface-body" id="preface-middle"></div></div>
+          </div>
+          <div class="page page-right">
+            <div class="preface">
+              <div class="preface-body" id="preface-end">
+                <p class="preface-date"><em id="preface-date"></em></p>
+              </div>
+              <button class="paper-link" id="begin-reading" type="button">Начать чтение</button>
+            </div>
+          </div>
+        </div>
+        <div class="section-navigation"><button class="text-button" id="preface-contents" type="button">К содержанию</button></div>
+        </section>
+
+        <section id="contents-panel" aria-labelledby="contents-heading" hidden>
+          <div class="book-spread contents-spread">
+            <div class="page page-left contents-intro">
+              <div class="contents-title-block">
+                <p class="contents-author">Егор</p>
+                <p class="contents-book-title">В ПОЛЯХ</p>
+                <p class="contents-period" id="book-period"></p>
+                <span class="contents-title-rule" aria-hidden="true"></span>
+                <h1 id="contents-heading" tabindex="-1">Оглавление</h1>
+              </div>
+            </div>
+            <div class="page page-right contents-page">
+              <ol class="contents-list" id="contents-list"></ol>
+              <nav class="contents-footer" aria-label="Навигация по книге">
+                <button class="paper-link" id="return-preface" type="button">К предисловию</button>
+                <button class="paper-link contents-resume" id="contents-resume" type="button" hidden>Вернуться к месту чтения</button>
+              </nav>
+            </div>
+          </div>
+        </section>
+
+        <section id="chapter-panel" aria-label="Чтение главы" hidden>
+          <nav class="chapter-tools" id="chapter-tools" aria-label="Чтение и материалы главы">
+            <button id="open-sections" type="button">Разделы</button>
+            <button id="chapter-archive" type="button">Архив</button>
+            <button id="toggle-reader-mode" type="button">Книжный режим</button>
+            <span id="scene-current-section"></span>
+          </nav>
+          <section id="scene-shell" aria-label="Художественное пространство главы" hidden>
+            <div class="memory-stage">
+              <header id="memory-hero" class="memory-hero"></header>
+              <div id="memory-text" class="memory-text"></div>
+              <div id="memory-artwork" class="memory-artwork"></div>
+            </div>
+          </section>
+          <details class="reader-index" id="reader-index">
+            <summary><span id="current-section">Начало главы</span><span class="index-hint">Разделы и страницы</span></summary>
+            <div class="reader-index-body">
+              <nav id="chapter-sections" aria-label="Разделы текущей главы"></nav>
+              <form id="page-jump" class="page-jump" novalidate>
+                <label for="page-number" id="page-number-label">Разворот</label>
+                <input id="page-number" type="number" min="1" step="1" inputmode="numeric" autocomplete="off" aria-describedby="page-total page-jump-error" required>
+                <span id="page-total"></span>
+                <button class="text-button" type="submit">Перейти</button>
+                <p id="page-jump-error" class="page-jump-error" role="alert" hidden></p>
+              </form>
+            </div>
+          </details>
+          <div class="chapter-book-stage">
+          <div class="book-spread reading-spread" id="reading-spread">
+            <div class="reading-running-head" aria-hidden="true"><span id="running-chapter"></span><span id="running-section"></span></div>
+            <div class="chapter-viewport" id="chapter-viewport" tabindex="0" role="region" aria-label="Текст главы">
+              <article class="chapter-flow" id="chapter-flow"></article>
+            </div>
+            <div class="reader-folios" aria-hidden="true"><span id="folio-left"></span><span id="folio-right"></span></div>
+          </div>
+          </div>
+          <nav class="page-navigation" aria-label="Страницы главы">
+            <button class="text-button" id="previous-page" type="button">Назад</button>
+            <span class="page-position" id="page-position" aria-live="polite" aria-atomic="true"></span>
+            <button class="text-button" id="next-page" type="button">Далее</button>
+          </nav>
+          <div class="reading-progress">
+            <progress id="reading-progress" value="0" max="100" aria-label="Прочитано книги"></progress>
+            <span id="progress-label"></span>
+          </div>
+          <nav class="chapter-navigation" aria-label="Главы книги">
+            <button class="text-button" id="previous-chapter" type="button">Предыдущая глава</button>
+            <button class="text-button" id="chapter-contents" type="button">К содержанию</button>
+            <button class="text-button" id="next-chapter" type="button">Следующая глава</button>
+          </nav>
+        </section>
+        <p class="app-status" id="app-status" role="status" aria-live="polite"></p>
+        <p class="storage-status" id="storage-status" role="status" hidden>Браузер не разрешает сохранить место чтения. Чтение доступно.</p>
+      </section>
+    </main>
+
+    <dialog id="reader-drawer" class="reader-drawer" aria-labelledby="drawer-title">
+      <header class="drawer-header"><h2 id="drawer-title"></h2><button type="button" class="drawer-close" aria-label="Закрыть панель">Закрыть</button></header>
+      <label class="drawer-search">Найти эпизод<input id="section-search" type="search" placeholder="Поиск по заголовкам" autocomplete="off"></label>
+      <div class="drawer-body"></div>
+    </dialog>
+
+    <dialog class="photo-dialog" id="photo-dialog" aria-label="Архивная фотография крупным планом">
+      <button class="dialog-close" id="close-photo" type="button" aria-label="Закрыть фотографию">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <img src="assets/first-stamp-refined.png" alt="Архивный фрагмент крупным планом" decoding="async">
+    </dialog>
+    <dialog id="gallery-dialog" class="gallery-dialog" aria-label="Фотографии из архива">
+      <header class="gallery-header"><span class="gallery-count" aria-live="polite"></span><button class="gallery-close" type="button" aria-label="Закрыть фотографию">Закрыть ×</button></header>
+      <figure><div class="gallery-image-host"></div><figcaption class="gallery-caption" hidden></figcaption></figure>
+      <p class="gallery-error" role="alert" hidden>Не удалось загрузить фотографию.</p>
+      <nav aria-label="Фотографии альбома"><button type="button" class="gallery-previous">← Назад</button><button type="button" class="gallery-next">Далее →</button></nav>
+    </dialog>
+    <noscript><p class="noscript-note">Для открытия интерактивной книги включите JavaScript в браузере.</p></noscript>
+  </body>
+</html>

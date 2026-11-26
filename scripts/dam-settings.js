@@ -1,0 +1,3 @@
+window.DamSceneSettings = {
+  "enabled": false
+};

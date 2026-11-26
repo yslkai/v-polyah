@@ -1,0 +1,65 @@
+/* Physical reading of Chapter I only. The approved vertical scene is untouched. */
+body:has(#reader-view:not(.is-immersive):not([hidden]) > #chapter-panel[data-chapter-id="chapter-1"]:not([hidden])) .book-app::before {
+ background-color:#605B52;
+ background-image:radial-gradient(ellipse at 27% 35%,#ead8b142,transparent 47%),radial-gradient(ellipse at 75% 65%,#302a244a,transparent 63%),linear-gradient(105deg,#605b529c,#605b5266 44%,#403b35aa),url('assets/artistic/chapter-1/archive-paper-v1.jpg');
+ background-size:auto,auto,auto,1280px auto; background-position:center;
+}
+#reader-view:not(.is-immersive):has(> #chapter-panel[data-chapter-id="chapter-1"]:not([hidden])) { width:100%; padding:0 0 24px; }
+#reader-view:not(.is-immersive):has(> #chapter-panel[data-chapter-id="chapter-1"]:not([hidden]))::before { display:none; }
+/* All three existing rows share one uninterrupted material. No new controls. */
+#reader-view:not(.is-immersive):has(> #chapter-panel[data-chapter-id="chapter-1"]:not([hidden])) > .reader-toolbar {
+ margin:0; padding:14px clamp(20px,4vw,72px) 10px; background:#34352e;
+ box-shadow:inset 0 -1px 0 #d2c4a729;
+}
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] > .chapter-tools {
+ margin:0; padding:4px clamp(20px,4vw,72px); background:#34352e;
+}
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] > .reader-index { margin:0; padding:0 clamp(20px,4vw,72px); background:#34352e; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] > .reader-index > summary { border-top:1px solid #d2c4a722; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .chapter-book-stage {
+ display:block; position:relative; isolation:isolate; width:80%; max-width:min(1500px,calc(max(440px,calc(100svh - 210px)) * 2.3)); margin:clamp(34px,4.5svh,58px) auto 0;
+}
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .chapter-book-stage::before,
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .chapter-book-stage::after {
+ content:""; position:absolute; z-index:-1; pointer-events:none;
+ background:#D2C4A7 url('assets/artistic/chapter-1/archive-paper-v1.jpg') center / 100% 100%;
+ border:1px solid #d9cbb278; border-radius:4px;
+ box-shadow:0 12px 19px -11px #30291ed9;
+}
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .chapter-book-stage::before { inset:1% -2% -1.8% -1.3%; transform:rotate(-1.4deg); opacity:.84; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .chapter-book-stage::after { inset:5% -2.7% -2.8% 1%; transform:rotate(1.7deg); opacity:.7; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .reading-spread {
+ --turn-duration:640ms; width:100%; margin:0;
+ border-radius:9px 12px 11px 9px; outline:1px solid #998b75;
+ box-shadow:inset 0 0 0 1px #e9dcc475,0 1px 0 #eee1c6,0 3px 0 #b5a58a,0 4px 0 #ded0b4,0 6px 0 #9e9078,0 7px 0 #d2c4a7,0 9px 0 #887c67,0 11px 0 #605B52,0 14px 12px -8px #29231bd1,0 26px 38px -13px #29231bbd,0 44px 64px -23px #201c17a6;
+}
+/* Wide, soft tonal falloff rather than a high-contrast hairline at the spine. */
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .reading-spread::before {
+ background:linear-gradient(90deg,#605b520d,transparent 7%,transparent 42%,#605b5206 46%,#605b5219 48.6%,#605b5238 49.8%,#f2e4c933 50.3%,#605b5215 51.6%,transparent 56%,transparent 94%,#605b5214);
+}
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] > .page-navigation {
+ margin:clamp(30px,4svh,50px) 0 0; padding:8px max(20px,10vw); background:#34352e;
+ box-shadow:inset 0 1px 0 #d2c4a733;
+}
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] > .reading-progress { margin:0; padding:8px max(20px,10vw); background:#34352e; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] > .chapter-navigation { margin:0; padding:8px max(20px,10vw); background:#34352e; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] > .page-navigation :focus-visible { outline-color:#f1e5c9; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .turn-forward .leaf-front,
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .turn-backward .leaf-back { border-radius:0 12px 11px 0; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .turn-forward .leaf-back,
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .turn-backward .leaf-front { border-radius:9px 0 0 9px; }
+@media(max-width:1100px) {
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .chapter-book-stage { width:calc(100% - 64px); }
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] > .page-navigation,
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] > .reading-progress,
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] > .chapter-navigation { padding-left:32px; padding-right:32px; }
+}
+@media(max-width:700px) {
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .chapter-book-stage { width:calc(100% - 32px); margin-top:24px; }
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .chapter-book-stage::before { inset:8px -4px -6px; transform:none; }
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .chapter-book-stage::after { display:none; }
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .reading-spread::before { background:linear-gradient(90deg,#605b5219,transparent 7%,transparent 94%,#605b5219); }
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] > .page-navigation,
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] > .reading-progress,
+ #reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] > .chapter-navigation { padding-left:20px; padding-right:20px; }
+}

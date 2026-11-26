@@ -1,0 +1,112 @@
+/* Fixed book geometry; one prepared raster surface per independent scene. */
+.perceptive-spread { --perception-duration:600ms; --perception-left:#e8e7dd; --perception-sheet:#f1eee4; --perception-art-sheet:#eef0e8; --perception-art-edge:#91aaa3; }
+.perceptive-spread .authored-spread-grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto 1fr; grid-template-areas:"visual header" "visual text"; background:var(--perception-sheet); }
+.perceptive-spread .authored-spread-grid::after { left:calc(50% - 16px); width:32px; opacity:.6; }
+#chapter-flow .perceptive-spread .authored-spread-visual { grid-area:visual; padding:66px clamp(30px,3.8vw,60px) 65px; color:#293938; background:var(--perception-left) url('assets/paper-fibers.svg'); overflow:hidden; }
+.perceptive-spread .authored-spread-header { grid-area:header; position:relative; padding:42px clamp(28px,3.6vw,56px) 0; }
+.perceptive-spread .authored-spread-text { grid-area:text; padding:0 clamp(28px,3.6vw,56px) 56px; }
+.perceptive-spread .authored-spread-header,.perceptive-spread .authored-spread-text,.perceptive-spread .authored-spread-companion { color:#293938; background:var(--perception-sheet) url('assets/paper-fibers.svg'); }
+.perceptive-spread[data-perception="artistic"] .authored-spread-header,.perceptive-spread[data-perception="artistic"] .authored-spread-text { background-color:var(--perception-art-sheet); }
+.perceptive-spread .authored-spread-depth,.perceptive-spread .authored-spread-visual::after { display:none; }
+.is-immersive #chapter-flow .perceptive-spread .authored-spread-header h3 { position:relative; z-index:2; margin:0 0 18px; padding:0; color:#293938; font-size:clamp(2rem,3vw,3.35rem); line-height:1.12; font-style:italic; font-weight:400; letter-spacing:-.025em; text-align:left; text-wrap:balance; }
+.is-immersive #chapter-flow .perceptive-spread .authored-spread-header h3::before { display:none; }
+.is-immersive #chapter-flow .perceptive-spread .authored-spread-header .authored-spread-date { margin:0 0 28px; color:#51605b; font-size:.875rem; line-height:1.5; letter-spacing:.11em; }
+.perceptive-spread .authored-spread-header::after { content:""; display:block; width:48px; height:1px; margin:0 0 26px; background:#81958b; }
+.perceptive-spread[data-perception="artistic"] .authored-spread-header::after { background:var(--perception-art-edge); }
+.is-immersive #chapter-flow .perceptive-spread .authored-spread-text > p { position:relative; z-index:2; color:#293938; font-size:clamp(1.125rem,1.35vw,1.2rem); line-height:1.9; margin:0 0 1.08em; }
+.perceptive-spread .authored-spread-text > p:first-of-type::first-letter { float:left; font-size:3.4em; line-height:.86; padding:.11em .12em 0 0; color:#46625a; }
+.perceptive-spread .authored-spread-text .episode-footer { position:relative; z-index:3; margin-top:36px; border-color:#81958b66; background:var(--perception-sheet); }
+.perceptive-spread .episode-route button { color:#293938; font-size:.875rem; }
+.perceptive-spread .authored-spread-visual > .photo-episode { position:relative; z-index:2; margin:0; padding:0; background:transparent; color:inherit; }
+.perceptive-spread .authored-spread-visual > .photo-episode > .episode-heading { display:none; }
+.perceptive-spread .authored-spread-visual .episode-photographs { display:block; padding:0; }
+.perceptive-spread .authored-spread-visual .photo-perception { max-width:500px; width:100%; margin:auto; }
+.perceptive-spread .authored-spread-visual .episode-photo-sheet { width:100%; margin:0; transform:none; }
+.perceptive-surface { position:relative; isolation:isolate; }
+.photo-perception { position:relative; isolation:isolate; }
+.book-perception-host > .perception-frame { z-index:1; max-height:none; border:0; outline:1px solid #8c9e90; outline-offset:0; background:#efeee2; box-shadow:0 0 0 4px #efeee2,0 18px 30px -17px #263d397a; }
+/* No animated shadows, filters, huge masks or live vector geometry. */
+.is-immersive #chapter-flow .perceptive-spread .perception-frame > img,.is-immersive #chapter-flow .photo-episode.has-page-perception .perception-frame > img { position:absolute; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; object-fit:contain; object-position:center; transition:opacity var(--perception-duration,600ms) ease; }
+
+/* Only compact controls/captions retain their own paper; the text page is transparent. */
+.book-perception-host > .interpretation-caption,.book-perception-host > .perception-controls,.book-perception-host > .perception-notice { position:relative; z-index:5; color:#293938; background:#efeee5 url('assets/paper-fibers.svg'); }
+.is-immersive #chapter-flow .book-perception-host > .interpretation-caption { height:3em; margin:24px 0 0; font-size:.875rem; line-height:1.5; color:#293938; padding:0 5px; }
+.book-perception-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; border-color:#7d93886b; }
+.book-perception-controls button { min-height:52px; font-size:.875rem; color:#293938; }
+.book-perception-host > .perception-notice { min-height:3em; padding:0 5px; }
+.is-immersive #chapter-flow .perception-page-caption { position:relative; z-index:3; height:4.8em; margin:18px 0 8px; color:#293938; background:#efeee5; font-size:.875rem; line-height:1.6; }
+.authored-spread-companion > .photo-episode.perceptive-surface { overflow:hidden; padding:66px clamp(28px,6vw,88px) 56px; color:#293938; background:#e6e8de url('assets/paper-fibers.svg'); }
+.episode-water.has-page-perception .episode-photographs { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.54fr); align-items:end; gap:clamp(30px,6vw,90px); max-width:1000px; }
+.episode-water.has-page-perception .photo-perception { max-width:480px; margin:auto; }
+.episode-water.has-page-perception .documentary-companion { width:100%; max-width:280px; margin:0 0 125px; }
+.photo-episode.has-page-perception .perception-frame { max-height:none; }
+.is-immersive #chapter-flow .authored-spread-companion .photo-episode.perceptive-surface .episode-heading h2 { color:#293938; }
+.episode-stork.has-page-perception .episode-heading { max-width:620px; margin:0 auto 65px; border-left:0; padding:0; text-align:center; }
+.is-immersive #chapter-flow .episode-stork.has-page-perception .episode-heading h2 { text-align:center; font-size:clamp(2rem,4vw,3.3rem); }
+.episode-stork.has-page-perception .episode-photographs { display:block; max-width:500px; margin:auto; }
+.episode-stork .photo-perception { width:100%; margin:auto; }
+.gallery-image-host { position:relative; isolation:isolate; }
+.gallery-image-host .perception-frame { z-index:1; }
+.gallery-image-host .photo-perception { color:#293938; }
+@media(max-width:1000px) {
+ .perceptive-spread .authored-spread-grid { grid-template-columns:minmax(0,1fr); grid-template-rows:auto; grid-template-areas:"header" "visual" "text"; }
+ .perceptive-spread .authored-spread-grid::after { display:none; }
+ .perceptive-spread .authored-spread-header { padding:30px max(28px,7vw) 0; }
+ #chapter-flow .perceptive-spread .authored-spread-visual { padding:52px max(28px,7vw) 16px; }
+ .perceptive-spread .authored-spread-text { padding:30px max(28px,7vw) 44px; }
+ .perceptive-spread .authored-spread-visual .photo-perception { max-width:480px; }
+ .episode-water.has-page-perception .episode-photographs { grid-template-columns:minmax(0,1fr); }
+ .episode-water.has-page-perception .documentary-companion { max-width:260px; margin:42px auto 0; }
+ .authored-spread-companion > .photo-episode.perceptive-surface { padding:60px max(28px,7vw) 36px; }
+}
+@media(max-width:430px) {
+ .perceptive-spread .authored-spread-header { padding:26px 24px 0; }
+ #chapter-flow .perceptive-spread .authored-spread-visual { padding:46px 24px 16px; }
+ .perceptive-spread .authored-spread-text { padding:24px 22px 38px; }
+ .is-immersive #chapter-flow .perceptive-spread .authored-spread-header h3 { font-size:clamp(1.8rem,7vw,2.2rem); }
+ .book-perception-controls { gap:0 12px; }
+ .book-perception-controls button { min-height:60px; }
+}
+/* Author's revised direction: a continuous, clearly visible texture UNDER BOTH
+   leaves, including paragraphs. The opaque reading-panel restriction is retired. */
+.has-spread-waves { position:relative; isolation:isolate; background:var(--spread-paper,#efeee5) url('assets/paper-fibers.svg'); }
+.spread-wave-surface { position:absolute; z-index:1; inset:0; pointer-events:none; overflow:hidden; contain:paint; opacity:0; transition:opacity var(--perception-duration,600ms) ease; }
+.has-spread-waves[data-wave-state="artistic"] > .spread-wave-surface { opacity:1; }
+#chapter-flow .spread-wave-surface > img.spread-wave-image { display:block; position:absolute; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; object-fit:fill; opacity:0; transition:opacity 600ms ease; pointer-events:none; }
+#chapter-flow .spread-wave-surface > img.spread-wave-image.is-active { opacity:1; }
+#chapter-flow .spread-wave-surface > img.spread-wave-image.is-active.is-crossfading { animation:spread-wave-enter 600ms ease both; }
+.spread-wave-image[hidden] { display:none!important; }
+.spread-wave-surface::after { content:""; position:absolute; inset:0; background:url('assets/paper-fibers.svg'); opacity:.11; pointer-events:none; }
+.has-spread-waves > .episode-heading,.has-spread-waves > .episode-photographs,.has-spread-waves > .episode-footer { position:relative; z-index:2; }
+@keyframes spread-wave-enter { from {opacity:0} to {opacity:1} }
+/* One image spans the fold; independent left/right crops cannot introduce a seam. */
+#chapter-flow .has-spread-waves > .authored-spread-grid { position:relative; z-index:2; background:transparent; }
+#chapter-flow .authored-scene-surface.has-spread-waves .authored-spread-visual,
+#chapter-flow .authored-scene-surface.has-spread-waves .authored-spread-header,
+#chapter-flow .authored-scene-surface.has-spread-waves .authored-spread-text { position:relative; background:transparent; }
+.is-immersive #chapter-flow .has-spread-waves[data-wave-state="artistic"] .authored-spread-date,
+.is-immersive #chapter-flow .has-spread-waves[data-wave-state="artistic"] .authored-spread-text > p,
+.is-immersive #chapter-flow .has-spread-waves[data-wave-state="artistic"] .authored-spread-text > p:first-of-type::first-letter { color:#293938; background:transparent; }
+#chapter-flow .has-spread-waves .book-perception-host[data-perception="artistic"] > .perception-frame { outline:1px solid #e6ddd580; box-shadow:0 14px 25px -18px #263d397a; }
+/* Interactive controls may retain their own paper; paragraphs never do. */
+.has-spread-waves .book-perception-host > .perception-controls,.has-spread-waves .book-perception-host > .interpretation-caption,.has-spread-waves .book-perception-host > .perception-notice { position:relative; z-index:6; }
+@media(prefers-reduced-motion:reduce) {
+ .spread-wave-surface,.spread-wave-surface * { transition:none!important; animation:none!important; }
+}
+
+/* Each scene's paper ends at its own real sibling container. */
+.authored-scene-surface { position:relative; isolation:isolate; overflow:hidden; }
+#chapter-flow .authored-spread-companion > .photo-episode.has-spread-waves { margin:0; }
+#chapter-flow .has-spread-waves .book-perception-host > .interpretation-caption,
+#chapter-flow .has-spread-waves .book-perception-host > .perception-controls,
+#chapter-flow .has-spread-waves .book-perception-host > .perception-notice,
+#chapter-flow .has-spread-waves .episode-footer { background:transparent; }
+#chapter-flow .book-perception-host > .perception-notice { min-height:1.5em; background:transparent; }
+#chapter-flow .book-perception-host > .perception-notice:empty { visibility:hidden; }
+#chapter-flow .photo-perception-pair { width:100%; max-width:500px; margin:auto; }
+#chapter-flow .photo-perception-pair > .photo-perception { width:100%; max-width:380px; margin:0 auto 36px; }
+#chapter-flow .photo-perception-pair .interpretation-caption { min-height:3em; color:#293938; background:transparent; font-size:.875rem; line-height:1.5; }
+#chapter-flow .has-spread-waves .book-perception-controls button { color:#293938; border-color:#293938; }
+#chapter-flow .has-spread-waves .book-perception-controls button[aria-pressed="true"] { color:#f8f6ef; background:#293938; }
+
+#chapter-flow .photo-perception-pair[data-perception="artistic"] .perception-frame { outline:1px solid #e6ddd580; box-shadow:0 14px 25px -18px #263d397a; background:transparent; }

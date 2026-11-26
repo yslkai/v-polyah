@@ -1,0 +1,65 @@
+/* One authored composition, with the actual chapter nodes on its right leaf. */
+.is-immersive #chapter-flow > .authored-spread {
+ --spread-width:min(1240px,calc(100vw - 72px));
+ position:relative; isolation:isolate; width:var(--spread-width); max-width:none;
+ margin:100px 0 110px calc((100% - var(--spread-width)) / 2);
+ color:var(--spread-ink); font-size:1.125rem; line-height:1.85;
+ box-shadow:0 40px 75px -40px #0e242a75,0 2px 5px #0e242a22;
+}
+.authored-spread-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); position:relative; background:var(--spread-paper); }
+.authored-spread-grid::after { content:""; position:absolute; z-index:5; pointer-events:none; top:0; bottom:0; left:calc(50% - 16px); width:32px; background:linear-gradient(90deg,transparent,#122f3526 45%,#0e232b42 49%,#f8f7ee40 52%,transparent); }
+.authored-spread-visual { position:relative; min-width:0; overflow:hidden; padding:66px 48px 90px; color:#e0e8df; background-color:var(--spread-environment); transition:background-color 560ms ease; }
+.authored-spread-visual::before { content:""; position:absolute; inset:0; background:url("assets/paper-fibers.svg"); opacity:.13; pointer-events:none; }
+.authored-spread-visual::after { content:""; position:absolute; inset:55% 0 0; pointer-events:none; background:radial-gradient(ellipse at 25% 100%,var(--spread-line),transparent 70%); opacity:.045; transition:opacity 560ms ease; }
+.authored-spread:has(.authored-spread-visual [data-version="artistic"]) .authored-spread-visual { background-color:var(--spread-river); }
+.authored-spread:has(.authored-spread-visual [data-version="artistic"]) .authored-spread-visual::after { opacity:.11; }
+.authored-spread-depth { position:absolute; inset:18% -10% 0 -7%; color:var(--spread-line); opacity:.24; pointer-events:none; transition:opacity 560ms ease; }
+.authored-spread-depth svg { display:block; width:100%; height:100%; }
+.authored-spread:has(.authored-spread-visual [data-version="artistic"]) .authored-spread-depth { opacity:.42; }
+.authored-spread.is-in-view[data-transition="quiet-entry"] .authored-spread-depth svg { animation:dam-depth-entry 650ms ease-out both; }
+@keyframes dam-depth-entry { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:none; } }
+.authored-spread .authored-spread-visual .episode-dam { padding:0; position:relative; z-index:2; background:transparent; color:inherit; }
+.authored-spread-visual .episode-dam > .episode-heading { display:none; }
+.authored-spread .authored-spread-visual .episode-photographs { display:block; padding:0; }
+.authored-spread .authored-spread-visual .episode-photo-sheet { width:100%; margin:0; }
+.authored-spread-visual .photo-perception { width:100%; max-width:420px; margin:auto; }
+.authored-spread-visual .perception-frame { max-height:none; border:1px solid #b3c0b2; outline:6px solid #e0e1d5; outline-offset:0; box-shadow:0 1px 1px #0a1c2340,0 15px 28px -8px #071d2599,0 35px 55px -30px #0a1b25cc; }
+.authored-spread-visual .interpretation-caption { color:inherit; margin-top:25px; font-size:.875rem; line-height:1.5; }
+.is-immersive #chapter-flow .authored-spread-visual .interpretation-caption { margin:25px 0 0; }
+.is-immersive #chapter-flow .authored-spread-visual .perception-notice { margin:7px 0 0; }
+.authored-spread-visual .perception-controls { border-color:#bdcfc44d; }
+.authored-spread-visual .perception-controls button { color:inherit; font-size:.875rem; }
+.authored-spread-visual .perception-notice { color:inherit; }
+.authored-spread-visual .episode-footer { border-color:#bdcfc44d; margin-top:15px; }
+.authored-spread-visual .episode-route { gap:0 20px; }
+.authored-spread-visual .episode-route button { color:inherit; font-size:.875rem; }
+.authored-spread-text { position:relative; min-width:0; padding:55px clamp(32px,4vw,64px) 80px; background:var(--spread-paper) url("assets/paper-fibers.svg"); }
+.is-immersive #chapter-flow .authored-spread-text .authored-spread-date { color:var(--spread-muted); margin:0 0 25px; font-size:.875rem; letter-spacing:.14em; line-height:1.5; }
+.is-immersive #chapter-flow .authored-spread-text > h3 { color:var(--spread-ink); font-size:clamp(3.1rem,5vw,4.8rem); font-weight:400; font-style:italic; letter-spacing:-.035em; line-height:1.08; margin:0 0 .7em; padding:0 0 26px; border-bottom:1px solid #61757155; text-align:left; }
+.is-immersive #chapter-flow .authored-spread-text > p:not(.authored-spread-date) { color:var(--spread-ink); margin:0 0 1.08em; line-height:1.85; font-size:clamp(1.125rem,1.45vw,1.25rem); max-width:52ch; }
+.is-immersive #chapter-flow .authored-spread-text > :last-child { margin-bottom:0; }
+.authored-spread-companion { background:var(--spread-paper) url("assets/paper-fibers.svg"); border-top:1px solid #61757144; }
+.authored-spread-companion .photo-episode { color:var(--spread-ink); }
+.is-immersive #chapter-flow .authored-spread-companion .episode-heading h2 { color:var(--spread-ink); font-size:clamp(1.65rem,3.6vw,3.3rem); line-height:1.2; margin:22px 0; padding:0; text-align:left; }
+.is-immersive #chapter-flow .authored-spread-companion .episode-heading h2::before { display:none; }
+.authored-spread :focus-visible { outline:2px solid currentColor; outline-offset:6px; }
+@media(max-width:1000px) {
+ .is-immersive #chapter-flow > .authored-spread { --spread-width:calc(100vw - 36px); margin-top:70px; margin-bottom:75px; }
+ .authored-spread-grid { grid-template-columns:minmax(0,1fr); }
+ .authored-spread-grid::after { display:none; }
+ .authored-spread-visual { padding:42px max(26px,6vw) 28px; }
+ .authored-spread-depth { inset:8% -4% -15%; }
+ .authored-spread-text { padding:40px max(28px,7vw) 50px; }
+ .is-immersive #chapter-flow .authored-spread-text > p:not(.authored-spread-date) { max-width:60ch; }
+ .authored-spread-visual .photo-perception { max-width:430px; }
+}
+@media(max-width:430px) {
+ .is-immersive #chapter-flow > .authored-spread { --spread-width:calc(100vw - 28px); }
+ .authored-spread-visual { padding:34px 24px 22px; }
+ .authored-spread-text { padding:34px 22px 42px; }
+ .is-immersive #chapter-flow .authored-spread-text > h3 { font-size:3rem; }
+ .authored-spread-visual .perception-controls { gap:0 12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .authored-spread,.authored-spread *,.authored-spread::before,.authored-spread::after,.authored-spread-visual::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+}

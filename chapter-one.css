@@ -1,0 +1,95 @@
+/* Chapter I only. Geometry of the literary flow and pagination is unchanged. */
+#chapter-panel[data-chapter-id="chapter-1"] {
+ --archive-paper:#D2C4A7; --archive-ash:#9E927C; --archive-shadow:#605B52;
+ --archive-ink:#302E29; --archive-muted:#38352E;
+ --ink:var(--archive-ink); --muted:var(--archive-muted); --accent:var(--archive-muted);
+ --paper:var(--archive-paper); --page-edge:#aca08a;
+}
+body:has(#reader-view:not([hidden]) > #chapter-panel[data-chapter-id="chapter-1"]:not([hidden])) .book-app::before {
+ content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+ background:radial-gradient(ellipse at 40% 30%,#e6dbc329,transparent 67%),linear-gradient(#605b5288,#605b5288),url('assets/artistic/chapter-1/archive-paper-v1.jpg') center / 1280px auto;
+}
+#reader-view:not(.is-immersive):has(> #chapter-panel[data-chapter-id="chapter-1"]:not([hidden])) { width:min(1440px,100%); }
+#reader-view:has(> #chapter-panel[data-chapter-id="chapter-1"]:not([hidden])) > .reader-toolbar { color:#f3ead8; background:#34352e; }
+#reader-view:has(> #chapter-panel[data-chapter-id="chapter-1"]:not([hidden])) > .reader-toolbar .toolbar-note { color:#e5ddc9; }
+#chapter-panel[data-chapter-id="chapter-1"] > .chapter-tools { background:#34352e; color:#f3ead8; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] > :is(.reader-index,.page-navigation,.reading-progress,.chapter-navigation) { background:#34352e; color:#f3ead8; }
+#reader-view:not(.is-immersive) > #chapter-panel[data-chapter-id="chapter-1"] .page-position { color:#e5ddc9; }
+/* The existing motif host contains three noninteractive material surfaces. */
+#chapter-panel[data-chapter-id="chapter-1"] .memory-stage {
+ background:#9E927C;
+ background-image:radial-gradient(ellipse at 35% 14%,#e9ddc259,transparent 70%),linear-gradient(#605b5266,#605b5266),url('assets/artistic/chapter-1/archive-paper-v1.jpg');
+ background-size:auto,auto,1280px auto;
+}
+#chapter-panel[data-chapter-id="chapter-1"] .memory-hero {
+ min-height:680px; width:min(1440px,100%); margin:0 auto;
+ padding:155px clamp(52px,12vw,180px) 150px; align-content:center;
+}
+#chapter-panel[data-chapter-id="chapter-1"] .hero-motif { inset:45px clamp(14px,4vw,60px) 45px; overflow:visible; }
+#chapter-panel[data-chapter-id="chapter-1"] .folder-paper-stack { position:absolute; inset:0; }
+#chapter-panel[data-chapter-id="chapter-1"] .folder-leaf {
+ position:absolute; display:block; border:1px solid #f2e6ce77; border-radius:3px 6px 5px 3px;
+ background:#D2C4A7 url('assets/artistic/chapter-1/archive-paper-v1.jpg') center / cover;
+ box-shadow:0 2px 3px #49403438,0 12px 18px -10px #30291f88;
+ transition:transform 480ms cubic-bezier(.22,.65,.2,1);
+}
+#chapter-panel[data-chapter-id="chapter-1"] .folder-leaf-back { inset:6% 7% 6% 7%; transform:rotate(-3deg); opacity:.82; }
+#chapter-panel[data-chapter-id="chapter-1"] .folder-leaf-middle { inset:13% 3% 2% 4%; transform:rotate(2deg); }
+#chapter-panel[data-chapter-id="chapter-1"] .folder-front {
+ position:absolute; display:block; inset:13% 0 5%;
+ background:url('assets/artistic/chapter-1/folder-front-v1.png') center / 100% 100% no-repeat;
+ filter:drop-shadow(0 12px 11px #3d332a59);
+}
+#chapter-panel[data-chapter-id="chapter-1"] .memory-title { margin:0; width:100%; max-width:100%; transform:none; color:var(--archive-ink); }
+#chapter-panel[data-chapter-id="chapter-1"] .memory-period { margin:0 0 28px; color:var(--archive-muted); font-size:clamp(.9375rem,1.3vw,1.125rem); letter-spacing:.14em; }
+#chapter-panel[data-chapter-id="chapter-1"] .memory-title h1 { max-width:14ch; font-size:clamp(2.75rem,5.8vw,5.75rem); line-height:1.1; letter-spacing:-.035em; overflow-wrap:break-word; }
+#chapter-panel[data-chapter-id="chapter-1"] .memory-title::after { content:""; display:block; height:1px; width:85%; background:#605b524d; margin-top:32px; }
+#chapter-panel[data-chapter-id="chapter-1"] .scene-detail { right:clamp(52px,12vw,180px); bottom:105px; color:#38352E; border-color:#605B52; }
+#chapter-panel[data-chapter-id="chapter-1"] .is-detailed .folder-leaf-back { transform:translateY(-16px) rotate(-4deg); }
+#chapter-panel[data-chapter-id="chapter-1"] .is-detailed .folder-leaf-middle { transform:translateY(10px) rotate(3deg); }
+/* One continuous, vertically scrolling literary sheet. No decorative photo slots. */
+#chapter-panel[data-chapter-id="chapter-1"] .memory-text {
+ width:min(900px,calc(100% - 96px)); margin:20px auto 90px;
+ padding:clamp(34px,6vw,82px); border-radius:4px 7px 6px 4px;
+ background:#D2C4A7 url('assets/artistic/chapter-1/archive-paper-v1.jpg') center top / 900px auto repeat-y;
+ outline:1px solid #e9dcc4a3;
+ box-shadow:0 2px 1px #b5a991,0 5px 0 #d5c9b0,10px 12px 0 -3px #b3a68e,-12px -9px 0 -2px #cbbda3,0 18px 18px -12px #40352a80,0 35px 60px -22px #3d332a8c;
+}
+#chapter-panel[data-chapter-id="chapter-1"] .memory-text::before,#chapter-panel[data-chapter-id="chapter-1"] .memory-text::after {
+ content:""; position:absolute; z-index:-1; pointer-events:none; border-radius:3px;
+ border:1px solid #eadfc5a3; background:#c9bca3 url('assets/artistic/chapter-1/archive-paper-v1.jpg') center / 900px auto;
+ box-shadow:0 10px 18px -10px #3e332e88;
+}
+#chapter-panel[data-chapter-id="chapter-1"] .memory-text::before { inset:50px -19px 45px; transform:rotate(.35deg); }
+#chapter-panel[data-chapter-id="chapter-1"] .memory-text::after { inset:110px -28px 100px; transform:rotate(-.4deg); opacity:.8; }
+/* Keep the viewport, columns, line metrics and folios owned by the reader. */
+#chapter-panel[data-chapter-id="chapter-1"] .reading-spread {
+ border-radius:8px 10px 9px 8px; outline:1px solid #a69b87;
+ background:#D2C4A7 url('assets/artistic/chapter-1/archive-paper-v1.jpg') center / 100% 100% no-repeat;
+ box-shadow:0 2px 0 #d7cbb3,0 4px 0 #a99c84,0 6px 0 #dacdb6,0 8px 0 #998d76,0 10px 0 #6f6758,0 14px 12px -7px #40382c99,0 30px 45px -16px #302b238c;
+}
+#chapter-panel[data-chapter-id="chapter-1"] .reading-spread::before { opacity:1; background:linear-gradient(90deg,#605b520b,transparent 8%,transparent 45%,#605b5214 48%,#40392e69 49.96%,#f7edd187 50.12%,#605b5218 52%,transparent 56%,transparent 95%,#605b5217); }
+#chapter-panel[data-chapter-id="chapter-1"] .reading-spread::after { opacity:.04; }
+#reader-view:not(.is-immersive):has(> #chapter-panel[data-chapter-id="chapter-1"]:not([hidden]))::before {
+ display:block; inset:140px 38px 100px; transform:rotate(-1deg); opacity:.9;
+ background:#c8bca2 url('assets/artistic/chapter-1/archive-paper-v1.jpg') center / 100% 100%;
+ border:1px solid #ecdfc370; border-radius:4px; box-shadow:14px 15px 0 #a79a8280,0 12px 22px #41382d45;
+}
+#chapter-panel[data-chapter-id="chapter-1"] .reading-running-head,#chapter-panel[data-chapter-id="chapter-1"] .reader-folios { color:#38352E; }
+#chapter-panel[data-chapter-id="chapter-1"] :focus-visible { outline:2px solid #605B52; outline-offset:5px; }
+#chapter-panel[data-chapter-id="chapter-1"] > :is(.chapter-tools,.chapter-navigation) :focus-visible { outline-color:#f1e5c9; }
+#reader-view:has(> #chapter-panel[data-chapter-id="chapter-1"]:not([hidden])) > .reader-toolbar :focus-visible { outline-color:#f1e5c9; }
+@media(max-width:700px) {
+ #chapter-panel[data-chapter-id="chapter-1"] .memory-hero { min-height:560px; padding:125px 48px 150px; }
+ #chapter-panel[data-chapter-id="chapter-1"] .hero-motif { inset:42px 14px 45px; }
+ #chapter-panel[data-chapter-id="chapter-1"] .memory-period { font-size:.875rem; letter-spacing:.07em; margin-bottom:24px; }
+ #chapter-panel[data-chapter-id="chapter-1"] .memory-title h1 { font-size:clamp(2.25rem,8.5vw,3.5rem); line-height:1.14; }
+ #chapter-panel[data-chapter-id="chapter-1"] .memory-title::after { width:100%; margin-top:26px; }
+ #chapter-panel[data-chapter-id="chapter-1"] .scene-detail { right:48px; bottom:96px; }
+ #chapter-panel[data-chapter-id="chapter-1"] .memory-text { width:calc(100% - 36px); padding:34px 24px 45px; margin:4px auto 55px; box-shadow:0 3px 0 #ac9f86,6px 7px 0 -2px #c3b59b,-5px -5px 0 -2px #d4c7af,0 16px 28px -12px #40352a73; }
+ #chapter-panel[data-chapter-id="chapter-1"] .memory-text::before { inset:25px -6px 25px; transform:none; }
+ #chapter-panel[data-chapter-id="chapter-1"] .memory-text::after { display:none; }
+ #reader-view:not(.is-immersive):has(> #chapter-panel[data-chapter-id="chapter-1"]:not([hidden]))::before { display:none; }
+ #chapter-panel[data-chapter-id="chapter-1"] .reading-spread::before { background:linear-gradient(90deg,#605b521a,transparent 7%,transparent 94%,#605b521a); }
+}
+@media(prefers-reduced-motion:reduce) { #chapter-panel[data-chapter-id="chapter-1"] .folder-leaf { transition:none; } }

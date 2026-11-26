@@ -1,0 +1,15 @@
+/* Temporary leaf surfaces only; chapter typography and palettes stay with them. */
+.chapter-book-stage { display:contents; }
+.leaf-paper { position:absolute; top:0; bottom:0; pointer-events:none; }
+.leaf-paper-fold,.leaf-paper-texture { position:absolute; inset:0; pointer-events:none; }
+.leaf-face.has-paper-surface::after { background:none; }
+.leaf-face.has-paper-surface { contain:layout paint; }
+.leaf-text-crop { z-index:1; contain:layout paint; }
+.snapshot-flow { position:absolute; inset:0; overflow:hidden; contain:layout paint; }
+.page-fragment { pointer-events:none; }
+.fragment-offset { visibility:hidden; }
+.leaf-running,.leaf-folio { z-index:1; }
+.turn-leaf { box-shadow:0 7px 20px -9px #211b1640; }
+.leaf-shade,.leaf-light-band { will-change:transform,opacity; }
+.leaf-light-band { background:linear-gradient(90deg,transparent 4%,#30291f1f 30%,#fff5 52%,#fff2 68%,transparent 96%); }
+@media(prefers-reduced-motion:reduce) { .page-turn-overlay { display:none; } }

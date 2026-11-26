@@ -1,0 +1,55 @@
+/* Local display only. Each side is its own crop of the original. */
+.six-band[data-six-art="manson"] > div::before,.six-band[data-six-art="manson"] > div::after,
+.six-paper[data-six-art="manson"]::before,.six-paper[data-six-art="manson"]::after {
+  content:"";position:absolute;top:0;bottom:0;width:max(3vw,calc(50% - 35ch));
+  background:var(--hand) center / contain no-repeat;
+}
+@media(max-width:700px) {
+  .six-band[data-six-art="manson"] > div::before,.six-band[data-six-art="manson"] > div::after {
+    width:min(24px,6vw);
+  }
+}
+.six-band[data-six-art="manson"] > div::before,.six-paper[data-six-art="manson"]::before {
+  left:0;--hand:url("assets/artistic/chapter-6/manson-left.png");--edge-direction:90deg;--hand-edge:left;
+  background-position:left center;
+}
+.six-band[data-six-art="manson"] > div::after,.six-paper[data-six-art="manson"]::after {
+  right:0;--hand:url("assets/artistic/chapter-6/manson-right.png");--edge-direction:270deg;--hand-edge:right;
+  background-position:right center;
+}
+.six-band[data-six-art="manson"] > div::before,.six-band[data-six-art="manson"] > div::after {
+  mask-image:linear-gradient(var(--edge-direction),black 40%,#000e 56%,#0006 76%,transparent 98%),
+    radial-gradient(ellipse 104% 72% at var(--hand-edge) 45%,black 55%,#000b 80%,transparent);
+  mask-composite:intersect;
+}
+.six-paper[data-six-art="manson"]::before,.six-paper[data-six-art="manson"]::after {
+  width:min(calc(var(--print-field) + 14px),calc((var(--six-page-height) + 48px) * .33));
+  background-size:100% auto;
+  background-position:var(--hand-edge) 30%;
+  mask-image:linear-gradient(var(--edge-direction),black 44%,#000e 61%,#0005 81%,transparent 97%),
+    linear-gradient(transparent,black 8% 91%,transparent);
+  mask-composite:intersect;
+}
+@media(max-width:700px) {
+  .six-paper[data-six-art="manson"]::before,.six-paper[data-six-art="manson"]::after {
+    width:min(var(--print-field),calc((var(--six-page-height) + 48px) * .33));
+  }
+}
+@media(max-width:480px) and (orientation:portrait) {
+  #reader-view.is-immersive .memory-stage[data-scene="changing-sky"] {
+    --manson-hand-width:clamp(30px,10.4vw,44px);
+  }
+  #reader-view.is-immersive .six-band[data-six-art="manson"] > div::before,
+  #reader-view.is-immersive .six-band[data-six-art="manson"] > div::after {
+    width:var(--manson-hand-width);
+    background-position:var(--hand-edge) 30%;
+    mask-image:linear-gradient(var(--edge-direction),black 63%,#000d 78%,transparent 100%);
+  }
+  #reader-view.is-immersive .six-band[data-six-art="manson"] > div::after {
+    background-position:right 68%;
+  }
+  #reader-view.is-immersive #chapter-panel[data-chapter-id="chapter-6"] #chapter-flow > [data-six-art="manson"] {
+    /* The reading column already starts 24px in from the backdrop edge. */
+    margin-inline:calc(var(--manson-hand-width) + 6px - 24px);
+  }
+}
