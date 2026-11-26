@@ -4858,35 +4858,6 @@ globalThis.ArchiveManifest = {
       "thumbnailPath": "assets/archive/derived/chapter-6/archive-2026-09-05-img_1947-560.jpg"
     },
     {
-      "id": "chapter-6-sonya-2026-09-06-01",
-      "title": "С Соней. 6 сентября 2026",
-      "caption": "С Соней. 6 сентября 2026",
-      "alt": "С Соней. 6 сентября 2026",
-      "category": "photo",
-      "materialType": "archive",
-      "chapterId": "chapter-6",
-      "chapterIds": [
-        "chapter-6"
-      ],
-      "date": "2026-09-06",
-      "eventId": null,
-      "subjectConfirmed": true,
-      "sceneEligible": true,
-      "source": "Архив книги",
-      "width": 1536,
-      "height": 2048,
-      "src": "assets/archive/derived/chapter-6/sonya-2026-09-06-01-2048.jpg",
-      "thumbnail": "assets/archive/derived/chapter-6/sonya-2026-09-06-01-560.jpg",
-      "thumbnailWidth": 420,
-      "thumbnailHeight": 560,
-      "originalSrc": "assets/archive/derived/chapter-6/sonya-2026-09-06-01-2048.jpg",
-      "artisticEnabled": false,
-      "artisticSrc": null,
-      "artisticThumbnail": null,
-      "optimizedPath": "assets/archive/derived/chapter-6/sonya-2026-09-06-01-2048.jpg",
-      "thumbnailPath": "assets/archive/derived/chapter-6/sonya-2026-09-06-01-560.jpg"
-    },
-    {
       "id": "chapter-6-sonya-2026-09-06-02",
       "title": "С Соней. 6 сентября 2026",
       "caption": "С Соней. 6 сентября 2026",

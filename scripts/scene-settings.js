@@ -642,7 +642,6 @@ window.MemorySettings = {
       "romantic": true,
       "panorama": false,
       "photos": [
-        "chapter-6-sonya-2026-09-06-01",
         "chapter-6-sonya-2026-09-06-02",
         "chapter-6-sonya-2026-09-06-03"
       ]

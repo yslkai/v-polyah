@@ -336,3 +336,4 @@
 @media(max-width:700px){#reader-view.is-immersive #chapter-panel .reading-progress{position:sticky;bottom:0;left:auto;right:auto;}#reader-view.is-immersive #chapter-panel .reading-progress::after{content:"";position:absolute;inset-inline:0;top:100%;block-size:96px;background:var(--chrome-coal);pointer-events:none;}}
 #reader-drawer.living-archive .drawer-body{padding-block-start:0;}
 @media(max-width:700px){body:has(> #reader-drawer.living-archive[open]) > :is(.book-app,.atmosphere){visibility:hidden;}body:has(> #reader-drawer.living-archive[open]){background:#201d21;}}
+@media(max-width:700px){#reader-view.is-immersive #chapter-panel > .chapter-navigation{position:relative;z-index:27;}}
