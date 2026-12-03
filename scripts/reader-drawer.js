@@ -44,6 +44,7 @@
     }
     restore() {
       if (!this.locked) return;
+      globalThis.BookAnalytics?.closeArchive();
       this.clearArchive();
       this.locked = false; document.body.classList.remove("drawer-open");
       window.scrollTo({ top: this.scrollY, behavior: "instant" });
@@ -111,6 +112,7 @@
       this.body.append(all);
       this.collections(groups,this.body);
       this.show("Архив",false,`Глава ${chapter.roman} · ${BookLibrary.chapterLabel(chapter)}`);
+      globalThis.BookAnalytics?.archive(chapter.number);
     }
     openGeneralArchive(items, chapters, selectedId) {
       this.clearArchive();
@@ -135,6 +137,7 @@
       }
       this.show("Живой архив", false);
       this.archiveLayout.select(selectedId);
+      globalThis.BookAnalytics?.archive("general");
     }
     material(item, group) {
       const article = document.createElement("article"); article.className = `archive-item material-${item.materialType}`;

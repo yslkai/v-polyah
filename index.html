@@ -2,7 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'none'; img-src 'self' data: blob:; connect-src 'self'; font-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://mc.yandex.ru/metrika/tag.js; style-src 'self'; style-src-attr 'none'; img-src 'self' data: blob: https://mc.yandex.ru; connect-src 'self' https://mc.yandex.ru; font-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
     <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#252b27">
@@ -69,6 +69,8 @@
     <script src="scripts/cover-screen.js" defer></script>
     <script src="scripts/reader-chrome.js" defer></script>
     <script src="scripts/book-index.js" defer></script>
+    <link rel="stylesheet" href="book-analytics.css">
+    <script src="scripts/book-analytics.js" defer></script>
     <script src="scripts/app.js" defer></script>
   </head>
   <body>
@@ -87,6 +89,7 @@
     <main class="book-app">
       <section class="cover-view" id="cover-view" aria-label="Обложка книги">
         <div class="cover-light-window" aria-hidden="true"><div class="cover-silver-light"></div></div>
+        <button id="analytics-settings" class="text-button" type="button" hidden>Настройки аналитики</button>
         <div class="cover-stage">
           <button class="cover-book" id="cover-open" type="button" aria-label="Открыть книгу">
             <img class="cover-image" src="cover.png.png" width="1086" height="1448" alt="Оригинальная обложка книги" fetchpriority="high">
@@ -246,6 +249,17 @@
       <nav aria-label="Фотографии альбома"><button type="button" class="gallery-previous">← Назад</button><button type="button" class="gallery-next">Далее →</button></nav>
     </dialog>
     <noscript><p class="noscript-note">Для открытия интерактивной книги включите JavaScript в браузере.</p></noscript>
+    <dialog id="analytics-dialog" aria-labelledby="analytics-title" aria-describedby="analytics-description">
+      <h2 id="analytics-title">Аналитика посещений</h2>
+      <p id="analytics-description">Если разрешить аналитику, Яндекс Метрика будет измерять посещения, открытия глав и архивов, глубину прокрутки и примерное активное время. Сервис использует технические сведения о запросах и может применять cookie для подсчёта посетителей.</p>
+      <p>Выбор можно изменить в настройках аналитики на обложке. <a href="https://yandex.ru/legal/confidential/" rel="noopener noreferrer" target="_blank">Политика конфиденциальности Яндекса</a></p>
+      <p id="analytics-status" role="status">Аналитика выключена.</p>
+      <footer>
+        <button id="analytics-allow" type="button">Разрешить аналитику</button>
+        <button id="analytics-decline" type="button">Отключить аналитику</button>
+        <button id="analytics-dismiss" type="button" autofocus>Закрыть</button>
+      </footer>
+    </dialog>
   </body>
 </html>
 

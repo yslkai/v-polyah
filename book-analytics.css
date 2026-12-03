@@ -1,0 +1,36 @@
+#analytics-settings {
+  position: absolute;
+  z-index: 3;
+  inset: max(0.35rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) auto auto;
+  padding: 0.4rem 0.65rem;
+  color: #e0ddd7;
+  background: #1b181df2;
+  font-size: 0.84rem;
+  border-radius: 0.22rem;
+}
+
+#analytics-dialog {
+  max-width: min(29rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid #6f656f;
+  border-radius: 0.4rem;
+  color: #252024;
+  background: #fffaf1;
+}
+
+#analytics-dialog::backdrop { background: #130f16bc; }
+#analytics-dialog h2 { margin: 0; }
+#analytics-dialog a { color: #4a2d49; text-decoration: underline; }
+#analytics-dialog footer { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+#analytics-dialog button {
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
+  color: #252024;
+  background: #f0e7dc;
+  border: 1px solid #86788a;
+  border-radius: 0.25rem;
+}
+#analytics-settings:focus-visible { outline: 2px solid #fff4ea; outline-offset: 3px; }
+#analytics-dialog button:focus-visible,#analytics-dialog a:focus-visible { outline: 2px solid #593154; outline-offset: 3px; }

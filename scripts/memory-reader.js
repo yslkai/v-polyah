@@ -10,7 +10,7 @@
           this.widthRestore = null;
           this.scrollSinceWidthChange = true;
         }
-        clearTimeout(this.scrollTimer); this.scrollTimer = setTimeout(() => this.flush(), 150);
+        clearTimeout(this.scrollTimer); this.scrollTimer = setTimeout(() => this.flush(true), 150);
       };
       window.addEventListener("scroll", this.onScroll, { passive: true });
       window.addEventListener("resize", () => this.queueReflow());
@@ -192,11 +192,11 @@
       if (box.bottom <= (window.innerHeight || 0) + 24 && box.height > 0) return 1;
       return Math.min(1, ((this.prefix?.[anchor.block] || 0) + anchor.offset) / Math.max(1, this.prefix?.at(-1) || 0));
     }
-    flush() {
+    flush(scrolled = false) {
       clearTimeout(this.scrollTimer);
       if (!this.active || this.paused || this.widthRestore) return;
       this.locatedAt = window.scrollY || 0;
-      this.lastAnchor = this.locate(); this.onPosition(this.lastAnchor, this.fraction());
+      this.lastAnchor = this.locate(); this.onPosition(this.lastAnchor, this.fraction(), scrolled);
     }
     jump(anchor) {
       clearTimeout(this.scrollTimer);
