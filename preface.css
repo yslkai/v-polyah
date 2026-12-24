@@ -60,7 +60,9 @@ body:has(#reader-view:not([hidden]) > #preface-panel:not([hidden])) .book-app::b
 #preface-panel .memory-photo img { width:100%; height:auto; max-width:none; object-fit:contain; filter:drop-shadow(.5px 1px .7px #4939226b) drop-shadow(4px 10px 7px #4c361c4a); }
 #preface-panel .preface-period { margin:0; color:#5b442c; font-size:clamp(.9375rem,1.15vw,1.125rem); letter-spacing:.2em; text-align:center; line-height:1.5; }
 #preface-panel .preface-period::after { content:""; display:block; width:46px; height:1px; background:#9d815b; margin:24px auto 0; }
-#preface-panel .section-navigation { margin-top:24px; color:#d8d8c1; }
+#preface-panel .section-navigation { margin-top:24px; color:#d8d8c1; display:flex; flex-wrap:wrap; gap:4px 20px; }
+#preface-panel .section-navigation a { color:inherit; text-underline-offset:.2em; }
+#preface-panel #preface-contents { margin-inline-start:auto; }
 #preface-panel :focus-visible { outline:2px solid #425237; outline-offset:7px; }
 #preface-panel .section-navigation :focus-visible { outline-color:#e7dfc6; }
 @media(max-width:900px) {

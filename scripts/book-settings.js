@@ -1,5 +1,4 @@
 // One editorial source for titles and atmosphere. No literary text is changed.
-// Empty primaryTitle is intentional: the author has not named chapter VI yet.
 window.BookSettings = {
   transitionMs: 760,
   defaultTheme: "book",
@@ -40,7 +39,7 @@ window.BookSettings = {
     },
     "chapter-5": {
       theme: "graphite-year",
-      episodes: [{ from: { level: 3, text: "17 апреля. Встреча с Ксюшей и концерт" },
+      episodes: [{ from: { level: 3, text: "17–19 апреля. Встреча с Ксюшей, концерт и день рождения" },
         until: { level: 2, text: "Май. Когда шесть дней могли превратиться в один" }, theme: "quiet-warmth" }]
     },
     "chapter-6": {

@@ -12,12 +12,12 @@ window.BookIndex = {
       "period": "2018–2021",
       "sections": [],
       "start": 51,
-      "end": 5214,
-      "weight": 5163,
+      "end": 3552,
+      "weight": 3501,
       "prepared": {
-        "length": 5403,
-        "checksum": 2190268056,
-        "sha256": "38c70189a2fc2381acfeb99394af9b05fa011dbf0f05e87511b09d595a8aabe9"
+        "length": 3664,
+        "checksum": 1081052773,
+        "sha256": "b3d7f1629ced02907478d3b071ce103508b457a4d4d1039ddaa017206e78d883"
       }
     },
     {
@@ -87,13 +87,13 @@ window.BookIndex = {
           "level": 2
         }
       ],
-      "start": 5214,
-      "end": 17580,
-      "weight": 12366,
+      "start": 3552,
+      "end": 10342,
+      "weight": 6790,
       "prepared": {
-        "length": 13201,
-        "checksum": 556336462,
-        "sha256": "0856b81010025b87d4d991727e8b090880193c960dc3c094564171b9fe2b81c7"
+        "length": 7128,
+        "checksum": 1476006404,
+        "sha256": "20b4bffba13f67dc5a5e648465811b6411c1392f00aba73874bbec68e5528c8c"
       }
     },
     {
@@ -133,8 +133,13 @@ window.BookIndex = {
           "level": 2
         },
         {
-          "id": "chapter-3-s-fy58t-0",
-          "title": "Вторая половина июня. Заброшенная больница",
+          "id": "chapter-3-s-1w90b9b-0",
+          "title": "Середина июня. Заброшенная больница",
+          "level": 3
+        },
+        {
+          "id": "chapter-3-s-c50qs5-0",
+          "title": "Ссора с Семёном",
           "level": 3
         },
         {
@@ -183,13 +188,13 @@ window.BookIndex = {
           "level": 2
         }
       ],
-      "start": 17580,
-      "end": 36132,
-      "weight": 18552,
+      "start": 10342,
+      "end": 21727,
+      "weight": 11385,
       "prepared": {
-        "length": 20178,
-        "checksum": 1173235518,
-        "sha256": "ff625f7871212390942fcb5bb5d24f7da1d395d637c5de3d3a1b788924cca54c"
+        "length": 12020,
+        "checksum": 2814450370,
+        "sha256": "7d1d3a213fc08698b2a72728b35510186dd598895df7c5881b1ebe821d5d393e"
       }
     },
     {
@@ -299,13 +304,13 @@ window.BookIndex = {
           "level": 2
         }
       ],
-      "start": 36132,
-      "end": 59394,
-      "weight": 23262,
+      "start": 21727,
+      "end": 35212,
+      "weight": 13485,
       "prepared": {
-        "length": 25379,
-        "checksum": 3251329627,
-        "sha256": "f16808aca757faeabdbddb0dac4de6b367152845eebb788e5c411bb5efbec1d9"
+        "length": 14187,
+        "checksum": 241711274,
+        "sha256": "9c28b54bb2493ab66d48e1c70df0cab039b6e534dbb1c7e64a895700b78bb0d1"
       }
     },
     {
@@ -345,8 +350,8 @@ window.BookIndex = {
           "level": 2
         },
         {
-          "id": "chapter-5-s-il333x-0",
-          "title": "17 апреля. Встреча с Ксюшей и концерт",
+          "id": "chapter-5-s-1r3zch-0",
+          "title": "17–19 апреля. Встреча с Ксюшей, концерт и день рождения",
           "level": 3
         },
         {
@@ -360,8 +365,8 @@ window.BookIndex = {
           "level": 3
         },
         {
-          "id": "chapter-5-s-1c90m0x-0",
-          "title": "Июнь. Последний школьный месяц",
+          "id": "chapter-5-s-1arxpqi-0",
+          "title": "Июнь. ОГЭ и окончание школы",
           "level": 2
         },
         {
@@ -430,13 +435,13 @@ window.BookIndex = {
           "level": 2
         }
       ],
-      "start": 59394,
-      "end": 127568,
-      "weight": 68174,
+      "start": 35212,
+      "end": 88709,
+      "weight": 53497,
       "prepared": {
-        "length": 75153,
-        "checksum": 250419767,
-        "sha256": "4aa9e48224eeb4a51d28145eaf379ac7f739517e27e4e48b20c6273a27056562"
+        "length": 55839,
+        "checksum": 1067447416,
+        "sha256": "157964b3f5e0a209095ac68decfb943c31d6fb0fa9a739006925d5ea1a4b6b88"
       }
     },
     {
@@ -446,7 +451,7 @@ window.BookIndex = {
       "primaryTitle": "По ту сторону себя",
       "subtitle": "The Last Day On Earth",
       "title": "По ту сторону себя",
-      "sourcePrimaryTitle": "",
+      "sourcePrimaryTitle": "По ту сторону себя",
       "sourceSubtitle": "The Last Day On Earth",
       "period": "2026",
       "sections": [
@@ -816,8 +821,8 @@ window.BookIndex = {
           "level": 3
         },
         {
-          "id": "chapter-6-s-1lx4fky-0",
-          "title": "Октябрь. Не искать себя, а создавать",
+          "id": "chapter-6-s-17htdcg-0",
+          "title": "Октябрь. Хочется познавать больше",
           "level": 2
         },
         {
@@ -946,22 +951,92 @@ window.BookIndex = {
           "level": 3
         },
         {
-          "id": "chapter-6-s-jwwpgg-0",
-          "title": "Продолжение следует",
+          "id": "chapter-6-s-1giynfu-0",
+          "title": "Кем я становлюсь",
+          "level": 3
+        },
+        {
+          "id": "chapter-6-s-15wuk6d-0",
+          "title": "26 ноября. Книгу начали читать",
+          "level": 3
+        },
+        {
+          "id": "chapter-6-s-1o99xha-0",
+          "title": "Декабрь. Обычная жизнь",
+          "level": 2
+        },
+        {
+          "id": "chapter-6-s-lwqv5u-0",
+          "title": "Ребята с трёхи",
+          "level": 3
+        },
+        {
+          "id": "chapter-6-s-1qskz9m-0",
+          "title": "Начало декабря",
+          "level": 3
+        },
+        {
+          "id": "chapter-6-s-r13ttn-0",
+          "title": "Сайт к экзамену",
+          "level": 3
+        },
+        {
+          "id": "chapter-6-s-4ag89s-0",
+          "title": "10 декабря. О том, что было раньше",
+          "level": 3
+        },
+        {
+          "id": "chapter-6-s-4tsv4d-0",
+          "title": "Четыре месяца",
+          "level": 3
+        },
+        {
+          "id": "chapter-6-s-s9u6t0-0",
+          "title": "12 декабря. Прогулки",
+          "level": 3
+        },
+        {
+          "id": "chapter-6-s-11sgt0p-0",
+          "title": "14 декабря. Дедушка с внуком",
+          "level": 3
+        },
+        {
+          "id": "chapter-6-s-11q9p75-0",
+          "title": "Я просто Егор",
+          "level": 3
+        },
+        {
+          "id": "chapter-6-s-20lkms-0",
+          "title": "Скоро Москва",
+          "level": 3
+        },
+        {
+          "id": "chapter-6-s-1ohxy1s-0",
+          "title": "17–18 декабря. Москва",
+          "level": 3
+        },
+        {
+          "id": "chapter-6-s-10otrxl-0",
+          "title": "19 декабря. Kai Angel",
+          "level": 3
+        },
+        {
+          "id": "chapter-6-s-ikc01g-0",
+          "title": "21 декабря. Дома",
           "level": 3
         }
       ],
-      "start": 127568,
-      "end": 264680,
-      "weight": 137112,
+      "start": 88709,
+      "end": 188814,
+      "weight": 100105,
       "prepared": {
-        "length": 152929,
-        "checksum": 2581909419,
-        "sha256": "0c54e6ff141373ac81173ed4b2bf9e28ed949307bd75a20acf10c167dba9141c"
+        "length": 104460,
+        "checksum": 3510231764,
+        "sha256": "af058cf2aa9b85174dae2dd1c5fb7c20b6a6e44eb4044554ee372a81eb4839a2"
       }
     }
   ],
-  "totalWeight": 264629,
-  "preparedRevision": "1cb551968f2c2a32",
-  "source": "V_POLYAH_polnaya_kniga_I-VI.md?v=1cb551968f2c2a32"
+  "totalWeight": 188763,
+  "preparedRevision": "6a782ecb52c9961e",
+  "source": "V_POLYAH_polnaya_kniga_I-VI.md?v=6a782ecb52c9961e"
 };

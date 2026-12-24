@@ -132,6 +132,96 @@
     return anchor && Number.isSafeInteger(anchor.block) && anchor.block >= 0 && anchor.block < 100000 &&
       Number.isSafeInteger(anchor.offset) && anchor.offset >= 0 && anchor.offset < 10000000;
   }
+  const readingRevision = "72a58cb942e4b41d7";
+  // Start blocks in the 1.0.3 manuscript, paired with current section ID suffixes.
+  // Generated from the two outlines and their Marked blocks, without old prose.
+  const legacyBlockCounts = [40, 141, 274, 356, 1165, 2653];
+  const legacySections = {
+    1: [],
+    2: [
+      [6,"8hy2gi-0"], [13,"q7sygh-0"], [32,"71yaqr-0"], [40,"15pnbec-0"], [49,"15osl3s-0"],
+      [61,"1brvkey-0"], [73,"w3bg9g-0"], [102,"mk5y72-0"], [108,"12vz0oh-0"], [120,"1e4f1mh-0"],
+      [129,"1e8gw7s-0"]
+    ],
+    3: [
+      [8,"1mi7smn-0"], [21,"de4iu8-0"], [42,"hduo3s-0"], [68,"1x7ikd9-0"], [91,"1ppmcrq-0"],
+      [99,"1w90b9b-0"], [122,"4w6imb-0"], [143,"yu2qv5-0"], [158,"4j9t1l-0"], [184,"to23qn-0"],
+      [194,"1cc6t4u-0"], [202,"652qlv-0"], [212,"eatfpg-0"], [224,"telho9-0"], [253,"aa3whu-0"]
+    ],
+    4: [
+      [8,"5ivml0-0"], [23,"4fdqnr-0"], [36,"tfkm48-0"], [58,"bimoww-0"], [80,"lm3cmz-0"],
+      [110,"1c6u500-0"], [116,"inq7ct-0"], [138,"1lcrz4v-0"], [152,"1elzo4w-0"], [173,"fk9dqr-0"],
+      [191,"82nbco-0"], [206,"5xhr5n-0"], [231,"11xcmka-0"], [240,"futip6-0"], [254,"sxhz3k-0"],
+      [268,"1x0adra-0"], [285,"um1l9-0"], [294,"3qxaje-0"], [315,"1b91asd-0"]
+    ],
+    5: [
+      [3,"1pyidll-0"], [44,"ggqjcz-0"], [134,"1feyzt4-0"], [182,"1d8jlml-0"], [234,"118wbf4-0"],
+      [279,"1r3zch-0"], [310,"8vhw3n-0"], [335,"1m7p3t9-0"], [403,"1arxpqi-0"], [462,"nudnz8-0"],
+      [526,"685st0-0"], [549,"f6kows-0"], [580,"1o6b784-0"], [636,"1tz56wh-0"], [685,"132vxaa-0"],
+      [712,"bqm4s4-0"], [727,"g1uf7a-0"], [744,"yl8znn-0"], [770,"c90hx9-0"], [841,"2nhfbl-0"],
+      [929,"1ypxcq-0"], [1022,"10zcy0-0"]
+    ],
+    6: [
+      [3,"1669ek2-0"], [64,"145ka3y-0"], [94,"1ociae8-0"], [105,"1pg3o7f-0"], [156,"1u9s949-0"],
+      [177,"17gh77c-0"], [190,"246emm-0"], [209,"1ktzkzt-0"], [266,"5m83xr-0"], [324,"pqt7qo-0"],
+      [356,"1rd4hqm-0"], [384,"1bel3rb-0"], [414,"1p1ex1i-0"], [443,"yt27fy-0"], [453,"1r6azsu-0"],
+      [476,"enkovv-0"], [503,"izoqqe-0"], [562,"e2etaa-0"], [586,"1cyj9cg-0"], [622,"10vvxcc-0"],
+      [662,"1nk6tv3-0"], [703,"vo65xs-0"], [726,"7kpdu6-0"], [748,"1rati4h-0"], [777,"515v7i-0"],
+      [798,"u4oy0p-0"], [812,"1ujn0cr-0"], [826,"1yr26em-0"], [857,"18eoxu9-0"], [879,"1qew3te-0"],
+      [900,"1wco2n7-0"], [919,"1fw04ni-0"], [938,"1gr4ee-0"], [987,"sk0rg0-0"], [1006,"1a182ah-0"],
+      [1013,"waferx-0"], [1051,"1jqinsd-0"], [1076,"q6w3bp-0"], [1095,"1taw8co-0"], [1112,"ej3yuw-0"],
+      [1143,"1m23f6s-0"], [1161,"1rat9px-0"], [1182,"j65apv-0"], [1202,"ukn14m-0"], [1221,"11h52il-0"],
+      [1241,"7vtm82-0"], [1276,"1v2l5vl-0"], [1323,"67wm2l-0"], [1339,"10py3ay-0"], [1380,"wgyoe2-0"],
+      [1414,"h0vio7-0"], [1430,"npunlf-0"], [1458,"93fuhs-0"], [1491,"v7f8n0-0"], [1499,"fg5gfo-0"],
+      [1523,"wgu2lm-0"], [1557,"137chfn-0"], [1585,"149neho-0"], [1617,"m4wmu7-0"], [1642,"6c6ia2-0"],
+      [1667,"3e1bvp-0"], [1683,"3vz35q-0"], [1713,"16d8x41-0"], [1750,"1rgdsp-0"], [1795,"g8hvpg-0"],
+      [1812,"1o5n6jr-0"], [1831,"lsiil7-0"], [1852,"t778ov-0"], [1871,"1lag80x-0"], [1893,"1hkvvze-0"],
+      [1909,"1jk4wyi-0"], [1933,"1xhwsoz-0"], [1958,"wnqw76-0"], [1981,"17htdcg-0"], [1992,"1pnsypw-0"],
+      [2022,"1yubw0n-0"], [2056,"1ia9gta-0"], [2072,"1lysmt8-0"], [2087,"anoynb-0"], [2113,"13nqmia-0"],
+      [2136,"e0pxif-0"], [2161,"1qg35nr-0"], [2177,"17o166w-0"], [2201,"n25re2-0"], [2225,"198kw94-0"],
+      [2241,"92efxy-0"], [2254,"1hb8amm-0"], [2271,"1gxsatz-0"], [2293,"ehnmm2-0"], [2312,"2jz6tm-0"],
+      [2346,"1dk206a-0"], [2395,"nz5l3c-0"], [2417,"b530kb-0"], [2437,"s8elxa-0"], [2468,"1i2h5lw-0"],
+      [2490,"ymiqxc-0"], [2528,"1rtlt5a-0"], [2560,"fxgzwl-0"], [2590,"uk01g4-0"], [2609,"1giynfu-0"]
+    ],
+  };
+  function uniqueTextPosition(texts, fragment) {
+    if (typeof fragment !== "string" || !fragment) return null;
+    let match = null;
+    for (const [block, text] of texts.entries()) {
+      const offset = text.indexOf(fragment);
+      if (offset < 0) continue;
+      if (match || text.indexOf(fragment, offset + 1) >= 0) return null;
+      match = { block, offset };
+    }
+    return match;
+  }
+  function restoreLegacyAnchor(chapterId, anchor, elements, sections, sceneElement) {
+    const texts = elements.map(element => element.classList.contains("book-illustrated-block")
+      ? element.firstElementChild.textContent : element.textContent);
+    const sceneBlock = sceneElement ? elements.indexOf(sceneElement) : -1;
+    const hint = uniqueTextPosition(texts, anchor.blockHint);
+    const quote = uniqueTextPosition(texts, anchor.quote);
+    const chapterNumber = Number(chapterId.slice(8));
+    const oldSection = anchor.block < legacyBlockCounts[chapterNumber - 1]
+      && legacySections[chapterNumber]?.findLast(([start]) => start <= anchor.block);
+    const section = oldSection && sections.find(({id}) => id === `${chapterId}-s-${oldSection[1]}`);
+    let block = section?.block ?? 0, offset = 0;
+    if (sceneBlock >= 0) {
+      block = sceneBlock;
+    } else if (hint && anchor.quote &&
+        texts[hint.block].startsWith(anchor.quote, hint.offset + anchor.offset)) {
+      ({block} = hint);
+      offset = hint.offset + anchor.offset;
+    } else if (quote && (anchor.quote.length >= 12 || texts[quote.block] === anchor.quote)) {
+      ({block,offset} = quote);
+    } else if (hint && (anchor.blockHint.length >= 12 || texts[hint.block] === anchor.blockHint)) {
+      ({block} = hint);
+      offset = hint.offset + (anchor.offset < anchor.blockHint.length ? anchor.offset : 0);
+    }
+    const text = texts[block] || "";
+    return { block, offset, blockHint: text.slice(0, 72), quote: text.slice(offset, offset + 56),
+      ...(sceneBlock >= 0 ? {sceneId: anchor.sceneId} : {}) };
+  }
   class ProgressStore {
     constructor(storage, key, onError = () => {}) { this.storage = storage; this.key = key; this.onError = onError; }
     read() {
@@ -148,7 +238,15 @@
         return { version: 1, last: state.last, positions };
       } catch { return null; }
     }
+    restore(chapterId, anchor, previous, elements, sections, sceneElement) {
+      const isStored = previous?.positions[chapterId] === anchor ||
+        (previous?.last.chapterId === chapterId && previous.last.anchor === anchor);
+      return isStored && anchor.textRevision === undefined
+        ? restoreLegacyAnchor(chapterId, anchor, elements, sections, sceneElement?.())
+        : anchor;
+    }
     write(chapterId, anchor, previous = null) {
+      anchor = { ...anchor, textRevision: readingRevision };
       const state = { version: 1, last: { chapterId, anchor }, positions: { ...previous?.positions, [chapterId]: anchor } };
       try { this.storage.setItem(this.key, JSON.stringify(state)); } catch { this.onError(); }
       return state;

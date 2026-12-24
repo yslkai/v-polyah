@@ -1,6 +1,6 @@
 /* Permanent February art, bound to exact original blocks. No new reading state. */
 (()=>{
- const start='20 февраля произошёл другой важный эпизод.',end='Я продолжал сидеть со своими мыслями примерно до пяти утра.';
+ const start='20 февраля я впервые употребил ЛСД.',end='После полуночи я писал Никите, что меня до сих пор очень сильно держит и что я уже успел задуматься практически обо всём. Около 02:47 сообщил, что действие наконец полностью прошло. Почувствовал огромное облегчение, но уснуть сразу не получилось. Я продолжал сидеть со своими мыслями примерно до пяти утра.';
  const ranges = new WeakMap();
  function bind(flow,chapter){
   if(chapter==='chapter-6')globalThis.BookSix?.bind(flow);
@@ -34,7 +34,14 @@
    reader.host.before(surface);
    reader.februarySurface = surface;
   }
-  const height = last.bottom - first.top;
+  // The final print sits in the space before the first block of 21 February.
+  const following = reader.blocks?.[range.last + 1]?.element;
+  const terminalPrint = following && reader.journeys?.find(group =>
+   group.anchor === following && group.figure.querySelector('.feb20-insert'));
+  const printTop = terminalPrint && reader.positions.find(row => row.block === range.last + 1)?.top;
+  const bottom = printTop === undefined || !terminalPrint ? last.bottom
+   : Math.max(last.bottom, printTop + terminalPrint.figure.getBoundingClientRect().height);
+  const height = bottom - first.top;
   const tileHeight = Math.ceil(Math.max(720, stage.width) * 1387 / 1134);
   const count = Math.ceil(height / tileHeight);
   surface.style.top = (first.top - scrollY - stage.top) + 'px';

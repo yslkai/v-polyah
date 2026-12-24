@@ -1,12 +1,36 @@
 (() => {
   "use strict";
-  function findParagraph(flow,scene) {
+  function findParagraph(nodes,scene) {
     let section;
-    for (const node of flow.children) {
+    for (const node of nodes) {
       if (/^H[23]$/.test(node.tagName)) section=node.textContent;
       const paragraph=node.classList.contains('book-illustrated-block')?node.firstElementChild:node;
       if (paragraph.tagName==='P' && paragraph.textContent===scene.afterParagraph && (!scene.within || section===scene.within)) return paragraph;
     }
+  }
+  function sceneAnchor(nodes,chapterId,id) {
+    const scene=window.MemorySettings.photographicJourney.find(item=>item.chapterId===chapterId&&item.id===id);
+    if(!scene?.photos.some(id=>ArchiveManifest.photos.some(photo=>photo.id===id&&photo.subjectConfirmed&&photo.sceneEligible&&photo.src)))return;
+    if(scene.afterParagraph){
+      const paragraph=findParagraph(nodes,scene);
+      return paragraph?.parentElement.classList.contains('book-illustrated-block')?paragraph.parentElement:paragraph;
+    }
+    const july=globalThis.BookArtisticScenes?.forEpisode(chapterId,scene.heading,id);
+    const print=july&&nodes.find(node=>node.querySelector(`[data-july-print="${july.id}"]`));
+    return print||nodes.find(node=>/^H[23]$/.test(node.tagName)&&node.textContent===scene.heading);
+  }
+  function bookScenePosition(flow,chapterId,id) {
+    const july=globalThis.BookArtisticScenes?.all().find(scene=>
+      scene.episode.chapterId===chapterId&&scene.episode.sceneId===id);
+    const figure=[...flow.querySelectorAll('figure[data-book-photo-scene],figure[data-july-print]')].find(node=>
+      node.dataset.bookPhotoScene===id||(july&&node.dataset.julyPrint===july.id));
+    if(!figure)return;
+    const block=Array.prototype.indexOf.call(flow.children,figure.parentElement);
+    if(block<0)return;
+    // The existing paginator can resolve the figure's caption even when its paragraph starts on an earlier page.
+    let offset=0;
+    for(let node=figure.previousSibling;node;node=node.previousSibling)offset+=node.textContent.length;
+    return {block,offset,sceneId:id};
   }
   function groups(config,photos,flow,onNavigate,onPhoto,onLayout=()=>{}) {
     const headings=[...flow.children].filter(el=>/^H[23]$/.test(el.tagName));
@@ -14,17 +38,21 @@
     const authoredScenes=!globalThis.ArchiveManifest?.publicBuild||globalThis.ArchiveManifest.authoredScenes;
     const result=[];
     for(const scene of config) {
-      const paragraph=scene.afterParagraph&&findParagraph(flow,scene);
-      const anchor=scene.afterParagraph?paragraph?.nextElementSibling:headings.find(el=>el.textContent===scene.heading); if(!anchor)continue;
+      const paragraph=scene.afterParagraph&&findParagraph(flow.children,scene);
+      const paragraphBlock=paragraph?.parentElement===flow?paragraph:paragraph?.parentElement;
+      const anchor=scene.afterParagraph?paragraphBlock?.nextElementSibling:headings.find(el=>el.textContent===scene.heading); if(!anchor)continue;
+      let section=paragraphBlock||anchor;
+      while(section&&!/^H[23]$/.test(section.tagName))section=section.previousElementSibling;
+      const sectionId=section?.dataset.sectionId||"";
       const presentation=globalThis.BookArtisticScenes?.presentation(scene.chapterId,scene.heading,scene.id);
       const contextPhotos=presentation?confirmed.map(item=>BookArtisticScenes.photoItem(item,presentation)):confirmed;
       const images=scene.photos.map(id=>contextPhotos.find(item=>item.id===id)).filter(Boolean); if(!images.length)continue;
       const compact=scene.type==='summer-print'||scene.type==='ink-print'||scene.type==='memory-print';
       const figure=document.createElement("figure");figure.className=`photo-episode episode-${scene.type}`;
-      if(scene.chapterId==='chapter-5'&&paragraph?.classList.contains('feb20-block'))figure.classList.add('feb20-insert');
+      if(scene.chapterId==='chapter-5'&&paragraphBlock?.classList.contains('feb20-block'))figure.classList.add('feb20-insert');
       if(scene.romantic)figure.dataset.photoMood='sonya';
       if(scene.panorama)figure.classList.add('panorama-print');
-      figure.id=`photo-scene-${scene.id}`;figure.dataset.sceneId=scene.id;figure.dataset.sectionId=anchor.dataset.sectionId||"";figure.dataset.materialType="archive";
+      figure.id=`photo-scene-${scene.id}`;figure.dataset.sceneId=scene.id;figure.dataset.sectionId=sectionId;figure.dataset.materialType="archive";
       figure.dataset.motion=scene.motion||"none";
       if(scene.palette){figure.style.setProperty("--episode-ground",scene.palette.paper);figure.style.setProperty("--episode-ink",scene.palette.ink);}
       const head=document.createElement("figcaption");head.className="episode-heading";
@@ -75,7 +103,7 @@
       if(presentation?.perception?.envelope==="episode"&&!presentation.spread?.enabled){const controller=BookPerception.environmentFor(figure);controller?.bind(figure);controller?.observe(figure);}
       let group=result.find(item=>item.anchor===anchor);
       if(!group){const container=document.createElement("div");container.className="photo-episode-group";group={anchor,figure:container,isPhoto:true,scenes:[]};result.push(group);}
-      group.figure.append(figure);group.scenes.push({id:scene.id,sectionId:anchor.dataset.sectionId||"",element:figure});
+      group.figure.append(figure);group.scenes.push({id:scene.id,sectionId,element:figure});
     }
     return result;
   }
@@ -86,12 +114,12 @@
     if(!enabled)return;
     for(const scene of window.MemorySettings.photographicJourney.filter(s=>s.chapterId===chapterId&&(s.id==='river-2022'||s.afterParagraph))){
     const photos=scene.photos.map(id=>globalThis.ArchiveManifest?.photos.find(p=>p.id===id&&p.sceneEligible&&p.src)).filter(Boolean);
-    const heading=[...flow.children].find(el=>el.tagName==='H2'&&el.textContent===scene?.heading),paragraph=scene.afterParagraph?findParagraph(flow,scene):heading?.nextElementSibling;
+    const heading=[...flow.children].find(el=>el.tagName==='H2'&&el.textContent===scene?.heading),paragraph=scene.afterParagraph?findParagraph(flow.children,scene):heading?.nextElementSibling;
     if(!photos.length||paragraph?.tagName!=='P')continue;
     let block=paragraph.parentElement;
     if(block===flow){block=document.createElement('div');block.className='book-illustrated-block';paragraph.replaceWith(block);block.append(paragraph);}
     for(const photo of photos){
-    const figure=document.createElement('figure');figure.className='book-illustration';
+    const figure=document.createElement('figure');figure.className='book-illustration';figure.dataset.bookPhotoScene=scene.id;
     const useThumbnail=scene.printWidth && photo.thumbnail && photo.thumbnailWidth>=scene.printWidth && photo.thumbnailHeight>0;
     const width=useThumbnail?photo.thumbnailWidth:photo.width, height=useThumbnail?photo.thumbnailHeight:photo.height;
     const image=document.createElement('img');image.alt=photo.alt;image.width=width;image.height=height;image.decoding='async';
@@ -116,5 +144,5 @@
     if(chapterId==='chapter-6')globalThis.BookSix?.mountBook(flow,onPhoto);
     globalThis.BookEpisodePaper?.bind(flow,chapterId);
   }
-  globalThis.BookDayScenes=Object.freeze({groups,bookIllustration});
+  globalThis.BookDayScenes=Object.freeze({groups,bookIllustration,sceneAnchor,bookScenePosition});
 })();

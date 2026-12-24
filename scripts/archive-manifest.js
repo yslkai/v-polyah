@@ -1476,7 +1476,7 @@ globalThis.ArchiveManifest = {
       "date": null,
       "eventId": null,
       "subjectConfirmed": true,
-      "sceneEligible": true,
+      "sceneEligible": false,
       "source": "Архив книги",
       "width": 1280,
       "height": 960,
